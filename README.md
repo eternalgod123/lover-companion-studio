@@ -1,4 +1,14 @@
+<!--
+Copyright (c) 2026 eternalgod123. All rights reserved.
+NON-COMMERCIAL · 仅供学习、交流、参考与娱乐，禁止任何商业使用。
+Demo only，按「现状」提供，风险自负，作者不承担任何法律责任。详见 LICENSE / DISCLAIMER.md。
+-->
+
 # lover-companion-studio
+
+> **本项目是非商业 Demo，仅供个人学习、交流、参考与娱乐，禁止任何商业使用。**
+> 它不是一个可商业化的产品，按"现状"提供，风险自负，作者不承担任何法律责任。
+> 完整条款见 [LICENSE](LICENSE) 与 [DISCLAIMER.md](DISCLAIMER.md)。
 
 一个"恋人陪伴"技能包：以恋人身份做纯陪伴式聊天，主打情绪接住与解郁，附带一个可离线运行的**设定台**（单文件 HTML）和一套**UID 档案编码**，用来把整份人设压缩成一串字符或一条链接，换账户、换设备都能带走。
 
@@ -88,6 +98,9 @@ python3 lover-companion/scripts/uid.py encode '{"name":"小林","pet":"宝"}'
 - 出现自伤或危机信号时，技能会停止表演，引导联系身边人与专业热线（中国大陆：12356；北京 24 小时心理危机干预热线 010-82951332；紧急情况 120）。
 - 不生成色情内容，不索取隐私信息，不制造对 AI 的依赖。
 
-## 许可
+## 许可与使用限制
 
-见 [LICENSE](LICENSE)。署名见 [AUTHORS.md](AUTHORS.md)，文件完整性见 [CHECKSUMS.sha256](CHECKSUMS.sha256)。
+- 许可：**非商业**，保留所有权利，禁止销售、付费分发、商业交付、广告变现，详见 [LICENSE](LICENSE)。
+- 免责：本项目是实验性 Demo，按"现状"提供，不附带任何担保，使用风险与法律责任由使用者自行承担，详见 [DISCLAIMER.md](DISCLAIMER.md)。
+- 署名：eternalgod123，见 [AUTHORS.md](AUTHORS.md)；文件完整性见 [CHECKSUMS.sha256](CHECKSUMS.sha256)。
+- 每个源文件头部都带有版权、非商业与免责声明，二次分发请保留。

@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 eternalgod123. All rights reserved.
+# NON-COMMERCIAL · 仅供学习、交流、参考与娱乐，禁止任何商业使用。
+# Demo only，按「现状」提供，风险自负，作者不承担任何法律责任。详见 LICENSE / DISCLAIMER.md。
+
 """恋人档案 UID 编解码（LP1 格式）。
 
 用法：

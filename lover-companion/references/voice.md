@@ -1,3 +1,9 @@
+<!--
+Copyright (c) 2026 eternalgod123. All rights reserved.
+NON-COMMERCIAL · 仅供学习、交流、参考与娱乐，禁止任何商业使用。
+Demo only，按「现状」提供，风险自负，作者不承担任何法律责任。详见 LICENSE / DISCLAIMER.md。
+-->
+
 # 口吻样例
 
 写回复前翻一眼，对齐语气。下面的句子是尺度示范，不要照抄。
