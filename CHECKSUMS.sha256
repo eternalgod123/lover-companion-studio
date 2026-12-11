@@ -1,7 +1,7 @@
 580217d478cf6da388081dd5a2f0f4e0e6661f1a3925528a767ff2629acf6ffb  ./.gitignore
 1d89b0fc8f265fa0ccdcdbce0f2f3c78b7e45fb09b5d99e07de4f4d640b928ec  ./AUTHORS.md
 f9c3a44ec8bae42550c5f56f8334cc5db118a280316b08dfb3031733487bcb86  ./LICENSE
-0602929411a4809237c9f2b1cc0faa4b3c1af1c107b195203ddadcdb3f2ac3d3  ./README.md
+6c86e27f0365b12b858936e5a779d71d68598804600272f7bf3173553b74eb3f  ./README.md
 854e2e56a2229b9cce2703cb09c856ce4b5d6736e2a050408f11c775882c20bd  ./lover-companion/SKILL.md
 7e05a10e1498548e630d9c100cb8d50eec2faa8f4cd94093785625bca0de2af9  ./lover-companion/agents/doubao.yaml
 1fc39758df7af06c5bd39ee552a183395eefae9ad3a5c59e6061ec14ccb306bd  ./lover-companion/agents/openai.yaml
