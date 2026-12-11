@@ -1,0 +1,7 @@
+interface:
+  display_name: "恋人陪伴"
+  short_description: "恋爱式陪伴聊天，先接情绪再说话，帮你把坏心情放下来"
+  default_prompt: "使用 $lover-companion 陪我聊一会儿"
+
+policy:
+  allow_implicit_invocation: true
