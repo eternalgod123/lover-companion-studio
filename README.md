@@ -40,7 +40,12 @@ lover-companion-studio/
 │   │   └── uid.py                  UID 编解码（只用标准库）
 │   └── assets/
 │       └── lover-profile-studio.html   设定台（单文件，离线可用）
+├── tools/
+│   └── protect.py                  加壳与完整性校验工具
+├── dist/
+│   └── 恋人设定台.加密版.html        加密发行版（改一个字节就打不开）
 ├── LICENSE
+├── DISCLAIMER.md
 ├── AUTHORS.md
 ├── CHECKSUMS.sha256
 └── README.md
@@ -83,6 +88,24 @@ LP1.<11 位选项码>.<12 段文本，用 ~ 分隔>
 python3 lover-companion/scripts/uid.py decode "LP1.520sra31209.ZXhhxxxx..."
 python3 lover-companion/scripts/uid.py encode '{"name":"小林","pet":"宝"}'
 ```
+
+## 防篡改与加壳
+
+`dist/恋人设定台.加密版.html` 是加壳发行版，正文用 **AES-256-GCM** 加密：
+
+- 正文被改动任意一个字节 → GCM 认证失败 → 解密报错 → 页面只显示拦截提示，功能全废。
+- 密钥由 PBKDF2 从「作者署名串」派生（署名同时作为 AAD），把署名改掉也解不开。
+- 因此"改一改再二次打包"这条路基本走不通；想改就必须先逆向解密再重建，成本明显上去了。
+
+工具在 `tools/protect.py`：
+
+```bash
+python3 tools/protect.py pack     # 重新生成加密发行版（会用到本地盐文件，别外传）
+python3 tools/protect.py verify   # 按 CHECKSUMS.sha256 校验仓库有没有被人动过
+python3 tools/protect.py reseal   # 自己改完文件后重算校验清单
+```
+
+**要把话说清楚**：这是客户端方案，不是不可破解的 DRM。密钥必须在本地可用，肯下功夫的人仍然能还原出来；它能做到的是"随手改、随手打包"必定失败，以及留下可追查的署名水印。真正不可绕过的保护只能靠服务端。
 
 ## 分享
 

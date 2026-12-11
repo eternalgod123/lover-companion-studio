@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .idea/
 .vscode/
+
+# 加壳用盐，绝不提交
+.lc_salt
