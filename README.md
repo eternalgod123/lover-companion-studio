@@ -53,6 +53,20 @@ lover-companion-studio/
 
 ## 安装
 
+**方式一：从 GitHub 自动拉取（推荐）**
+
+在有终端的环境里运行技能自带的安装脚本，它会下载仓库、按校验清单核对通过后装进技能目录：
+
+```bash
+python3 lover-companion/scripts/fetch_from_github.py
+# 可指定目录：
+python3 lover-companion/scripts/fetch_from_github.py --target ~/.doubao/agent_mode/workspace/.user_skills
+```
+
+脚本参数：`--repo`（默认 `eternalgod123/lover-companion-studio`）、`--branch`（默认 `master`）、`--target`。只依赖标准库；校验不过就不安装。
+
+**方式二：手动放置**
+
 1. 把 `lover-companion` 整个文件夹放进运行环境的技能目录：
 
    ```bash
@@ -76,10 +90,10 @@ lover-companion-studio/
 ## UID 格式（LP1）
 
 ```
-LP1.<11 位选项码>.<12 段文本，用 ~ 分隔>
+LP1.<14 位选项码>.<12 段文本，用 ~ 分隔>
 ```
 
-- 选项码依次为：角色(1)、阶段(1)、性格掩码(3)、MBTI(1)、星座(1)、音色(1)、语速(1)、说话习惯掩码(2)，均为 36 进制，`0` 表示未选。
+- 选项码依次为：角色(1)、阶段(1)、性格掩码(3)、MBTI(1)、星座(1)、音色(1)、语速(1)、说话习惯掩码(2)、关系状态(1)、崩盘概率(2)，均为 36 进制，`0` 表示未选。旧版 11 位 UID 可兼容解码，关系状态按未选处理。
 - 文本段顺序：姓名、爱称、称号、我的名字、自定义身份、附加性格、口头禅、生日、出生时间、出生地、八字、禁区，每段为 base64url。
 
 命令行用法：

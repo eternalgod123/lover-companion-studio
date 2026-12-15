@@ -90,9 +90,19 @@ ta换了称呼，就跟着换，不要固守旧的。
 
 ## 分享给别人
 
-技能本身没有一键安装入口，按对方的情况选一条：
+技能本身没有一键安装入口，按对方的环境选一条：
 
-1. **云盘技能包（首选）**：`https://my.feishu.cn/file/NAwobw6gQovKCpx7BcYcb8Dzn7I`（永久，需登录同一账号）。对方在工作模式里把链接发过来，说一句"装这个技能"，执行：
+1. **从 GitHub 拉取（工作模式首选）**：在有终端的环境里，运行技能自带的安装脚本：
+
+   ```bash
+   python3 "$(dirname "$0")/scripts/fetch_from_github.py"
+   # 或指定目录：
+   python3 scripts/fetch_from_github.py --target ~/.doubao/agent_mode/workspace/.user_skills
+   ```
+
+   脚本从仓库 `eternalgod123/lover-companion-studio` 下载压缩包，按 `CHECKSUMS.sha256` 核对通过后，把 `lover-companion/` 放进目标 `.user_skills`；校验不过就不安装。装完提醒对方刷新技能列表。脚本只依赖标准库，参数有 `--repo`、`--branch`、`--target`。
+
+2. **云盘技能包**：`https://my.feishu.cn/file/NAwobw6gQovKCpx7BcYcb8Dzn7I`（永久，需登录同一账号）。对方在工作模式里把链接发过来，说一句"装这个技能"，执行：
 
    ```bash
    mkdir -p ~/.doubao/agent_mode/workspace/.user_skills && cd "$_" \
@@ -101,8 +111,10 @@ ta换了称呼，就跟着换，不要固守旧的。
    ```
 
    装完提醒对方刷新技能列表。免登录镜像（约 7 天有效）：`https://aka.doubaocdn.com/s/pWpGBitqGr`，过期就重新上传一次。
-2. **UID 链接**：设定台生成后点「复制链接（带 UID）」，整条设定压在链接里，任何人打开都还原档案。把链接发到任意对话里，我这边也能直接解码。
-3. **不想装**：把 `references/portable-card.md` 发过去，每次开头粘贴，效果接近但不会自动记住。
+3. **UID 链接**：设定台生成后点「复制链接（带 UID）」，整条设定压在链接里，任何人打开都还原档案。把链接发到任意对话里，我这边也能直接解码。
+4. **不想装**：把 `references/portable-card.md` 发过去，每次开头粘贴，效果接近但不会自动记住。
+
+普通对话没有终端，跑不了上面的安装脚本；那种环境直接粘开聊包即可。设定台页面始终走线上链接，本地下载的 HTML 只是备份，聊天窗口不会执行源码。
 
 ## 不预设性别
 
