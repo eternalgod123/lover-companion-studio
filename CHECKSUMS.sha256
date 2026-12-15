@@ -3,11 +3,13 @@
 d78e7e0696edb387384c6fa73126be9f2d81d9db949e7e9d29b2ba6633390397  ./DISCLAIMER.md
 5d33ee225f926b65aaeefae02f526ef96aed49d496354cb3a70fbea8c7a9a7e2  ./LICENSE
 a0a539f6c85dd22ef6a055a1785ca59beb9685cef37d51e35242f7ff993d61bb  ./README.md
-323c52c816a623e565a549998211be54a6d4da8a86d5f8d2c7c0b33b48f9decf  ./dist/恋人设定台.加密版.html
+339be034335623b8059c79381b212e9437b2aa6e3985108432871450b6f2259e  ./dist/恋人设定台.加密版.html
 03ca19d5a65fd40762fb0b1a86438d0933bd289387a8ea1aa960f026a0a0facd  ./lover-companion/SKILL.md
 1de7e8e3ad31894fa7ba61f2e8f7fa5788e6c68285e2d91fcd361daf3343608c  ./lover-companion/agents/doubao.yaml
 6e15e442ebb5dd8e1e1242739ba7bf5cd533e2f5a9be3f00aeb52f4fec4355cb  ./lover-companion/agents/openai.yaml
+1a655f6fc7070597997eb027b7f0cbb29d54e4ddc37022650003c8fe0c936b56  ./lover-companion/assets/badge.png
 ab931986e0cf8b9b4d33c8655ec1582c9a711f9209945c8f3b31639618f567d0  ./lover-companion/assets/lover-profile-studio.html
+68b49ee94ef7c3fbfeacf6c6129bd0d43d2f90b4e8091bc8eeee494f4d2045c6  ./lover-companion/assets/trio.jpg
 33446e0d63b8a932e05c580834ae3fb1b4ee03c981162da440742f389b72fce8  ./lover-companion/references/persona.md
 092a03157a478cd902a7996dfde13e00df306c6d3535a3d1573a8205140e07df  ./lover-companion/references/portable-card.md
 a085b1196613736efd0c5b2b7a2ce8bf153c442941baa99734618ee987430c8b  ./lover-companion/references/typology.md
