@@ -30,6 +30,7 @@ VOICE = ["甜软", "元气", "温柔低语", "清冷", "带笑", "奶气",
          "低沉", "清亮", "平缓", "慵懒", "轻软", "中性气声"]
 SPEED = ["很慢，一个字一个字往外放", "偏慢，会停顿", "正常", "偏快，有点急"]
 HABITS = ["拖音撒娇", "尾音上扬", "气声轻", "爱笑", "句尾带「呀」", "咬字软", "偶尔结巴", "笑起来喘"]
+RISK = ["平稳", "观察", "高危", "濒临崩盘"]
 TEXT_KEYS = ["name", "pet", "title", "myName", "roleCustom", "extra",
              "catchphrase", "birth", "time", "place", "bazi", "taboo"]
 
@@ -83,6 +84,8 @@ def decode(raw):
         "voice": _pick(VOICE, o[7]),
         "speed": _pick(SPEED, o[8]),
         "habits": _mask(HABITS, o[9:11]),
+        "riskLevel": _pick(RISK, o[11]) if len(o) > 11 else "",
+        "riskPct": int(o[12:14], 36) if len(o) > 13 else 0,
     }
     texts = parts[2].split("~")
     for i, k in enumerate(TEXT_KEYS):
@@ -127,6 +130,12 @@ def encode(data):
     o += _pad(ix(VOICE, data.get("voice", "")), 1)
     o += _pad(ix(SPEED, data.get("speed", "")), 1)
     o += _pad(mk(HABITS, data.get("habits", []) or []), 2)
+    try:
+        pct = int(data.get("riskPct") or 0)
+    except (TypeError, ValueError):
+        pct = 0
+    o += _pad(ix(RISK, data.get("riskLevel", "")), 1)
+    o += _pad(max(0, min(100, pct)), 2)
     texts = [_b64e(str(data.get(k, "") or "")) for k in TEXT_KEYS]
     return "LP1." + o + "." + "~".join(texts)
 

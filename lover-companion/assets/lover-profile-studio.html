@@ -94,6 +94,9 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
   .grid .chip{text-align:center;padding:9px 6px;border-radius:12px}
   .grid .chip b{display:block;font-weight:600;font-size:13.5px;letter-spacing:.04em}
   .grid .chip i{display:block;font-style:normal;font-size:10.5px;opacity:.72;margin-top:2px}
+  .risk-row{display:flex;align-items:center;gap:12px;margin-top:6px}
+  .risk-range{flex:1;width:100%;accent-color:var(--accent)}
+  .risk-val{font-size:13px;color:var(--ink-2);min-width:52px;text-align:right}
 
   /* ===== 红线 ===== */
   .rule{
@@ -297,7 +300,25 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
       <input id="f-catch" type="text" placeholder="比如：好嘛～ / 我跟你说 / 你听我讲"></label>
   </section>
 
-  <!-- ===== 08 红线 ===== -->
+  <!-- ===== 08 关系状态 ===== -->
+  <section class="card">
+    <div class="card-head"><span class="num">08</span><h2>关系状态</h2></div>
+    <p class="sub">给关系加一点真实性：按浮动指标 χ 记状态（−1 平稳，0 观察，+1 高危），再标当前崩盘概率。可以随时切换。</p>
+    <p class="sub" style="margin:0 0 10px">状态</p>
+    <div class="chips" id="riskChips">
+      <button class="chip" data-v="平稳"><span>平稳</span></button>
+      <button class="chip" data-v="观察"><span>观察</span></button>
+      <button class="chip" data-v="高危"><span>高危</span></button>
+      <button class="chip" data-v="濒临崩盘"><span>濒临崩盘</span></button>
+    </div>
+    <p class="sub" style="margin:16px 0 6px">崩盘概率</p>
+    <div class="risk-row">
+      <input class="risk-range" id="f-risk-pct" type="range" min="0" max="100" step="5" value="0">
+      <span class="risk-val" id="riskPctVal">0%</span>
+    </div>
+  </section>
+
+  <!-- ===== 09 红线 ===== -->
   <section class="card">
     <div class="card-head"><span class="num">08</span><h2>红线</h2></div>
     <div class="rule">
@@ -378,6 +399,13 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
                     '低沉','清亮','平缓','慵懒','轻软','中性气声'];
   var SPEED_LIST = ['很慢，一个字一个字往外放','偏慢，会停顿','正常','偏快，有点急'];
   var HABIT_LIST = ['拖音撒娇','尾音上扬','气声轻','爱笑','句尾带「呀」','咬字软','偶尔结巴','笑起来喘'];
+  var RISK_LIST  = ['平稳','观察','高危','濒临崩盘'];
+  var RISK_BEHAVIOR = {
+    '平稳':'状态稳定，情绪平稳，不患得患失。',
+    '观察':'会留意你的反应，偶尔没安全感，但还撑得住。',
+    '高危':'敏感黏人，容易把话往坏处想，需要被反复确认和安抚。',
+    '濒临崩盘':'客气、克制、有距离感，随时可能抽身。'
+  };
   var TEXT_KEYS  = ['name','pet','title','myName','roleCustom','extra','catchphrase','birth','time','place','bazi','taboo'];
 
   var state = {
@@ -387,7 +415,7 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     mbti:'', zodiac:'',
     birth:'', time:'', place:'', bazi:'',
     voice:'', speed:'', habits:[], catchphrase:'',
-    taboo:''
+    taboo:'', riskLevel:'', riskPct:0
   };
 
   function $(id){ return document.getElementById(id); }
@@ -428,6 +456,8 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     var sp = $('speedChips').querySelectorAll('.chip');
     for(var s=0;s<sp.length;s++) sp[s].classList.toggle('on', sp[s].getAttribute('data-v') === state.speed);
     var hc = $('habitChips').querySelectorAll('.chip');
+    var rc2 = $('riskChips').querySelectorAll('.chip');
+    for(var r=0;r<rc2.length;r++) rc2[r].classList.toggle('on', rc2[r].getAttribute('data-v') === state.riskLevel);
     for(var h=0;h<hc.length;h++) hc[h].classList.toggle('on', state.habits.indexOf(hc[h].getAttribute('data-v')) >= 0);
   }
 
@@ -443,6 +473,7 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     else if(btn.parentNode.id === 'roleChips'){ state.role = (state.role === v ? '' : v); }
     else if(btn.parentNode.id === 'stageChips'){ state.stage = (state.stage === v ? '' : v); }
     else if(btn.parentNode.id === 'speedChips'){ state.speed = (state.speed === v ? '' : v); }
+    else if(btn.parentNode.id === 'riskChips'){ state.riskLevel = (state.riskLevel === v ? '' : v); }
     else if(btn.parentNode.id === 'habitChips'){
       var hi = state.habits.indexOf(v);
       if(hi >= 0) state.habits.splice(hi,1); else state.habits.push(v);
@@ -469,6 +500,14 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     });
     el.addEventListener('change', function(){ state[map[id]] = el.value; save(); });
   });
+  var riskSlider = $('f-risk-pct');
+  if(riskSlider){
+    riskSlider.addEventListener('input', function(){
+      state.riskPct = parseInt(this.value, 10) || 0;
+      $('riskPctVal').textContent = this.value + '%';
+      refreshMeter(); save();
+    });
+  }
 
   /* ---------- 星座自动匹配 ---------- */
   function autoZodiac(v){
@@ -577,6 +616,8 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     o += pad36(idxOf(VOICE_LIST, state.voice), 1);
     o += pad36(idxOf(SPEED_LIST, state.speed), 1);
     o += pad36(maskOf(HABIT_LIST, state.habits), 2);
+    o += pad36(idxOf(RISK_LIST, state.riskLevel), 1);
+    o += pad36(Math.max(0, Math.min(100, parseInt(state.riskPct, 10) || 0)), 2);
     var texts = [];
     for(var i=0;i<TEXT_KEYS.length;i++){ texts.push(b64u(state[TEXT_KEYS[i]] || '')); }
     return 'LP1.' + o + '.' + texts.join('~');
@@ -599,6 +640,8 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     state.voice  = valOf(VOICE_LIST, o.charAt(7));
     state.speed  = valOf(SPEED_LIST, o.charAt(8));
     state.habits = arrFromMask(HABIT_LIST, o.substr(9,2));
+    state.riskLevel = o.length > 11 ? valOf(RISK_LIST, o.charAt(11)) : '';
+    state.riskPct = o.length > 13 ? (parseInt(o.substr(12,2), 36) || 0) : 0;
     var texts = parts[2].split('~');
     for(var i=0;i<TEXT_KEYS.length;i++){ state[TEXT_KEYS[i]] = unb64u(texts[i] || ''); }
     return true;
@@ -609,6 +652,7 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
       var el = $(id);
       if(el) el.value = state[map[id]] || '';
     });
+    if(riskSlider){ riskSlider.value = state.riskPct || 0; $('riskPctVal').textContent = (state.riskPct || 0) + '%'; }
     syncChips(); refreshMeter();
   }
 
@@ -650,6 +694,10 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     if(state.extra) lines.push('· 附加设定：' + state.extra);
     lines.push('· 生辰：' + birthLine);
     lines.push('· 声音：' + voiceLine);
+    if(state.riskLevel || state.riskPct){
+      var rb = RISK_BEHAVIOR[state.riskLevel] || '';
+      lines.push('· 关系状态：' + (state.riskLevel || '未设') + '｜崩盘概率 ' + state.riskPct + '%' + (rb ? '。' + rb : ''));
+    }
     lines.push('· 红线：只在我表露自伤念头或处于极端危险时打断我，其余一律放行，不说教不评判。');
     lines.push('· 其他禁区：' + (state.taboo || '无'));
     return lines.join('\n');
@@ -684,6 +732,10 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     L.push('· 叫我：日常叫「' + call + '」' + (state.title ? '，撒娇或拌嘴时叫「' + state.title + '」' : '') + '。');
     L.push('· 性格：' + style + extra + '。');
     if(state.extra){ L.push('· 附加设定：' + state.extra); }
+    if(state.riskLevel || state.riskPct){
+      var rb2 = RISK_BEHAVIOR[state.riskLevel] || '';
+      L.push('· 关系状态：' + (state.riskLevel || '平稳') + '｜崩盘概率 ' + state.riskPct + '%' + (rb2 ? '。' + rb2 : ''));
+    }
     if(link){ L.push('· 设定备份：' + link); }
     L.push('');
     L.push('规矩：');
@@ -761,8 +813,9 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     if(!confirm('清空所有设定？')) return;
     state = { name:'',pet:'',title:'',myName:'',role:'',roleCustom:'',stage:'',
       traits:[],extra:'',mbti:'',zodiac:'',birth:'',time:'',place:'',bazi:'',
-      voice:'',speed:'',habits:[],catchphrase:'',taboo:'' };
+      voice:'',speed:'',habits:[],catchphrase:'',taboo:'',riskLevel:'',riskPct:0 };
     Object.keys(map).forEach(function(id){ var el=$(id); if(el) el.value=''; });
+    if(riskSlider){ riskSlider.value = 0; $('riskPctVal').textContent = '0%'; }
     syncChips(); refreshMeter();
     try{ localStorage.removeItem(KEY); }catch(err){}
     $('resultCard').hidden = true;
