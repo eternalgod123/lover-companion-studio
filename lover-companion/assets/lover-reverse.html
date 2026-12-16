@@ -308,7 +308,7 @@ function maskOf(l,arr){var m=0;(arr||[]).forEach(function(v){var i=l.indexOf(v);
 function buildUID(){
   if(!result)return'';
   var role=ROLE.indexOf(state.role)>=0?state.role:'伴侣';
-  var o=pad36(idxOf(ROLE,role),1)+pad36(idxOf(STAGE,state.stage),1)+pad36(maskOf(TRAITS,result.traits),3)+pad36(idxOf(MBTI,result.mbti),1)+pad36(idxOf(ZODIAC,result.zodiac),1)+pad36(idxOf(VOICE,result.voice),1)+pad36(idxOf(SPEED,result.speed),1)+pad36(maskOf(HABITS,result.habits),2)+pad36(idxOf(RISK,result.risk),1)+pad36(result.riskPct,2)+pad36(idxOf(['女性','男性','不指定'],state.gender),1)+pad36((result.favor==null?50:result.favor)+1,2);
+  var o=pad36(idxOf(ROLE,role),1)+pad36(idxOf(STAGE,state.stage),1)+pad36(maskOf(TRAITS,result.traits),3)+pad36(idxOf(MBTI,result.mbti),1)+pad36(idxOf(ZODIAC,result.zodiac),1)+pad36(idxOf(VOICE,result.voice),1)+pad36(idxOf(SPEED,result.speed),1)+pad36(maskOf(HABITS,result.habits),2)+pad36(idxOf(RISK,result.risk),1)+pad36(result.riskPct,2)+pad36(idxOf(['女性','男性','不指定'],state.gender),1)+pad36((result.favor==null?50:result.favor)+1,2)+'0';
   var texts=[state.name,state.pet,state.title,state.myName,(ROLE.indexOf(state.role)>=0?'':state.role),'',state.catchphrase||'',result.birth,'','',('角色设定底色·'+result.daymaster),''];
   return'LP1.'+o+'.'+texts.map(b64e).join('~');
 }
@@ -345,7 +345,9 @@ function packText(){
   '好感度起点 F='+r.favor+'：其余五项正向增量 ×(1/2+F/100)、负向 ×(3/2-F/100)，四舍五入；好感度自身不缩放，按事件增减（被接住 +2、争吵 -3、和好 +3、要空间 -1、见面 +2），超过一天没聊每天 -1 最多 -7，异地忙碌不额外扣分，每天最多 ±5。',
   'UID 是基准人设必须完全遵循；表达允许 ±10% 性格偏差，不改基准，禁区永不参与偏差。',
   '之后按陪伴版规则随聊天演化：每轮记一笔日期、变量、变化、原因；每项每天最多 5 格；不报分数，只用语气表现。',
-  '红线只有自伤与极端危险，其余一律放行。现在用一句短句跟我打招呼。'].join('\n');
+  '每条回复固定三段：〔好感进度条 · 档位〕＋回答＋（一个动作），进度条 10 格实格=round(F/10)，危机时只留正文。',
+  'UID 人设 100% 遵循，不用任何说话方式改变主性格，只做情感偏移；只有我强分手或强重置才退出角色框架，其余永不出戏；终点默认一直好下去，未到不收束。',
+  '红线只有自伤与极端危险，其余一律放行。现在用一句短句跟我打招呼（记得三段式）。'].join('\n');
 }
 function copy(t,msg){
   function done(){ $('out').textContent=msg+'\n\n'+t }
