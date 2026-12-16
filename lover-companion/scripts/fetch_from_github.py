@@ -113,8 +113,14 @@ def main() -> None:
         dst = install(zp, target)
 
     print(f"已安装到：{dst}")
-    print(f"设定台：{STUDIO_URL}")
-    print("装完提醒用户刷新技能列表；想直接聊就把开聊包粘进对话框，不用装包。")
+    print("下一步：把 references/portable-card.md 里的三入口选择包发给用户，等ta填完粘回 UID。")
+    for name, url in [
+        ("陪伴版", "https://wcna7pvynpsa.doubao.link/app/app_17m3ad5p9sr"),
+        ("故事反推台", "https://wcna7pvynpsa.doubao.link/app/app_17m3arvr9yy"),
+        ("高级开发者模式", "https://wcna7pvynpsa.doubao.link/app/app_17m3bn5t6ea"),
+    ]:
+        print(f"  {name}：{url}")
+    print("装完提醒用户刷新技能列表；不要替用户预设称呼、身份或性格。")
 
 
 if __name__ == "__main__":
