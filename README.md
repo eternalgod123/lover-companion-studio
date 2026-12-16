@@ -35,11 +35,18 @@ lover-companion-studio/
 │   │   ├── persona.md              恋人档案与记忆（空白模板）
 │   │   ├── typology.md             MBTI / 星座 / 八字 的语气对照表
 │   │   ├── voice.md                三种主调的口吻样例
-│   │   └── portable-card.md        可粘贴的便携人设卡
+│   │   ├── evolution.md            双轨推演与角色生成约束（算法单一说明入口）
+│   │   └── portable-card.md        可粘贴的启动包（含三个设定台入口）
 │   ├── scripts/
-│   │   └── uid.py                  UID 编解码（只用标准库）
+│   │   ├── uid.py                  UID 编解码（只用标准库）
+│   │   ├── state.py                相处状态与时间轴
+│   │   ├── fetch_from_github.py    首次安装
+│   │   └── update_from_github.py   自动更新，保留本机档案
 │   └── assets/
-│       └── lover-profile-studio.html   设定台（单文件，离线可用）
+│       ├── lover-profile-lite.html     陪伴版设定台
+│       ├── lover-reverse.html          故事反推台
+│       ├── lover-rolecard-tri.html     高级开发者模式
+│       └── lover-profile-studio.html   旧版完整设定台
 ├── tools/
 │   └── protect.py                  加壳与完整性校验工具
 ├── dist/
@@ -65,6 +72,15 @@ python3 lover-companion/scripts/fetch_from_github.py --target ~/.doubao/agent_mo
 
 脚本参数：`--repo`（默认 `eternalgod123/lover-companion-studio`）、`--branch`（默认 `master`）、`--target`。只依赖标准库；校验不过就不安装。
 
+**装过之后：一键自动更新**
+
+```bash
+python3 lover-companion/scripts/update_from_github.py          # 校验并更新
+python3 lover-companion/scripts/update_from_github.py --check  # 只看有没有新版本
+```
+
+更新前自动备份旧目录，更新后把本机的 `references/persona.md`（档案与记忆）和 `references/state.json`（相处状态时间轴）放回去，升级不丢设定。
+
 **方式二：手动放置**
 
 1. 把 `lover-companion` 整个文件夹放进运行环境的技能目录：
@@ -79,13 +95,24 @@ python3 lover-companion/scripts/fetch_from_github.py --target ~/.doubao/agent_mo
 
 ## 设定台
 
-单文件 HTML，双击就能用，不联网也跑（字体走回退栈）。
+第一次进入技能时，会把下面三个入口一起发出来，任挑一个填，填完把 UID 粘回对话框即可：
 
-- 六栏：称呼、身份、性格、MBTI、星座、生辰八字，另有声音与红线。
-- 填完点「生成我的恋人档案」，页面自动产出：档案、UID、开聊包、带 UID 的链接。
+| 入口 | 适合谁 | 线上地址 |
+| --- | --- | --- |
+| 陪伴版 | 直接上手，滑杆只定起点，之后边聊边变并记时间轴 | https://wcna7pvynpsa.doubao.link/app/app_17m3ad5p9sr |
+| 故事反推台 | 已有心目中的角色，写故事反推 MBTI / 星座 / 生日 / 性格（虚构设定生成） | https://wcna7pvynpsa.doubao.link/app/app_17m3arvr9yy |
+| 高级开发者模式 | 想玩 12 维宏观推演、有理数结算的人 | https://wcna7pvynpsa.doubao.link/app/app_17m3bn5t6ea |
+
+旧版完整设定台（六栏：称呼、身份、性格、MBTI、星座、生辰八字，另有声音与红线）仍在：https://wcna7pvynpsa.doubao.link/app/app_17ksx02ma0j
+
+三个新入口产出同一套 LP1 UID，互相通用：反推台可以一键带着设定跳回陪伴版继续正向演化。
+
+通用能力：
+
+- 填完点生成，页面自动产出：档案、UID、开聊包、带 UID 的链接。
 - 「复制开聊包」得到的是一整段可直接粘贴的行为指令，粘到任何对话里就能开始。
-- 打开时带 `?uid=` 会还原对应设定；带 `?blank=1` 会清空成空白档案。
-- 设定存在浏览器 localStorage，同一设备下次打开自动回填。
+- 打开时带 `?uid=` 会还原对应设定；旧设定台带 `?blank=1` 会清空成空白档案。
+- 设定存在浏览器 localStorage，同一设备下次打开自动回填；源码在 `assets/`，单文件 HTML 双击也能离线用（字体走回退栈）。
 
 ## UID 格式（LP1）
 
