@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<!--
+Copyright (c) 2026 eternalgod123. All rights reserved.
+NON-COMMERCIAL · 仅供学习、交流、参考与娱乐，禁止任何商业使用。
+Demo only，按「现状」提供，风险自负，作者不承担任何法律责任。详见 LICENSE / DISCLAIMER.md。
+本页面为角色扮演建卡工具，数值不构成对真实关系的判断或预测。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>恋人角色卡 · 高级开发者模式</title>
+<link rel="icon" type="image/png" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GdqSblUQNodDBExGAIjcWUosneg">
+<style>
+:root{--bg:#faf5ee;--card:#ffffff;--ink:#4a3f35;--sub:#8a7a6c;--line:#efe4d7;--acc:#c67b4e;--acc-soft:#f6e7db;--ok:#5d7a5d;--warn:#b3553f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.hero{text-align:center;padding:18px 0 6px}
+.hero img.badge{width:84px;height:84px;border-radius:50%;box-shadow:0 6px 18px rgba(120,80,50,.18)}
+.hero h1{font-size:23px;margin:12px 0 4px;font-weight:700;letter-spacing:.5px}
+.hero p{margin:0;color:var(--sub);font-size:13px}
+.hero img.trio{width:100%;border-radius:18px;margin-top:16px;box-shadow:0 8px 24px rgba(120,80,50,.12)}
+.notice{margin:16px 0;padding:12px 14px;background:var(--acc-soft);border-radius:12px;font-size:12.5px;color:#7a5a42;line-height:1.8}
+.card{background:var(--card);border-radius:16px;padding:18px 16px;margin-top:16px;box-shadow:0 4px 16px rgba(120,80,50,.07)}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:8px;background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:700}
+h2{font-size:16.5px;margin:0;font-weight:650}
+.sub{color:var(--sub);font-size:12.5px;margin:4px 0 12px;line-height:1.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.lab{font-size:13px;color:#6a5a4d}
+.lab em{font-style:normal;color:#b3a393;font-size:11.5px;margin-left:6px}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:var(--ink);font:inherit;font-size:14px}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc-soft);border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{border:1px solid var(--line);background:#fffdf9;border-radius:999px;padding:6px 13px;font-size:13px;color:#6a5a4d;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.slider{margin-top:12px}
+.slider .row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.slider .val{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600}
+.slider .delta{font-size:11.5px;color:var(--sub);margin-left:8px}
+input[type=range]{width:100%;accent-color:var(--acc);margin:4px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+details{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;background:#fffdf9}
+summary{cursor:pointer;font-size:13.5px;color:var(--acc);font-weight:600}
+.btn{display:inline-block;border:0;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:600;cursor:pointer;background:var(--acc);color:#fff;margin:6px 8px 0 0}
+.btn.ghost{background:var(--acc-soft);color:var(--acc)}
+.btn.danger{background:#f3e2dc;color:var(--warn)}
+pre{white-space:pre-wrap;word-break:break-all;background:#fffdf9;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;line-height:1.8;max-height:340px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.kv b{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:700}
+.footer{color:#b3a393;font-size:11.5px;text-align:center;margin-top:26px;line-height:1.9}
+table.params{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+table.params td{padding:4px 6px;border-bottom:1px dashed var(--line)}
+table.params td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <img class="badge" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GdqSblUQNodDBExGAIjcWUosneg" alt="徽章">
+  <h1>恋人角色卡 · 高级开发者模式</h1>
+  <p>三源合一：可控画像 → 宏观初始状态 → 微观陪伴参数</p>
+  <img class="trio" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VePGbequYoYUPKx0wsHcvRsLn0g" alt="吉祥物">
+</div>
+
+<div class="notice">
+  这是非商业 Demo 的角色扮演建卡工具，面向想细调引擎的人。日常陪伴请用简化陪伴版（滑杆只定起点，之后随聊天自动演化）：https://wcna7pvynpsa.doubao.link/app/app_17m3ad5p9sr 。本页数值只在有理数域内做确定性结算，无随机数；结果用于调整角色的语气与剧情，不用于评估或预测任何真实关系。数据只保存在你自己的浏览器里。
+</div>
+
+<!-- ===== 01 称呼与身份 ===== -->
+<section class="card">
+  <div class="card-head"><span class="num">01</span><h2>称呼与身份</h2></div>
+  <p class="sub">不预设性别，身份只存称呼。初始阶段决定宏观状态机的起点。</p>
+  <div class="grid">
+    <label class="field"><span class="lab">你的名字</span><input id="f-name" type="text" placeholder="对方怎么称呼你"></label>
+    <label class="field"><span class="lab">爱称</span><input id="f-pet" type="text" placeholder="日常默认"></label>
+    <label class="field"><span class="lab">专属称号</span><input id="f-title" type="text" placeholder="撒娇拌嘴时用"></label>
+    <label class="field"><span class="lab">我的名字</span><input id="f-myname" type="text" placeholder="角色的名字"></label>
+  </div>
+  <p class="sub" style="margin-top:14px">角色身份</p>
+  <div class="chips" id="roleChips"></div>
+  <label class="field"><span class="lab">自定义身份<em>选了会覆盖上面</em></span><input id="f-rolecustom" type="text" placeholder="比如：同桌 / 网友 / 邻居"></label>
+  <p class="sub" style="margin-top:14px">宏观初始阶段 s₀（8 阶段状态机）</p>
+  <div class="chips" id="stageChips"></div>
+</section>
+
+<!-- ===== 02 性格与类型 ===== -->
+<section class="card">
+  <div class="card-head"><span class="num">02</span><h2>性格与类型先验</h2></div>
+  <p class="sub">这些只产生有界偏移：先验总分偏移锁在 ±10 分，权重增量 ±2，参数倍率锁在 ±10%。不凌驾于真实互动。</p>
+  <p class="sub">性格多选（前两项作为主调）</p>
+  <div class="chips" id="traitChips"></div>
+  <label class="field"><span class="lab">附加性格<em>最高覆写权</em></span><input id="f-extra" type="text" placeholder="比如：嘴硬心软、占有欲强"></label>
+  <div class="grid">
+    <label class="field"><span class="lab">MBTI</span><select id="f-mbti"></select></label>
+    <label class="field"><span class="lab">星座<em>留空可按生日推</em></span><select id="f-zodiac"></select></label>
+    <label class="field"><span class="lab">角色生日</span><input id="f-birth" type="date"></label>
+    <label class="field"><span class="lab">年龄差<em>正数=对方年长，岁</em></span><input id="f-agediff" type="number" value="0" step="1"></label>
+    <label class="field"><span class="lab">出生时间</span><input id="f-time" type="text" placeholder="可选"></label>
+    <label class="field"><span class="lab">出生地</span><input id="f-place" type="text" placeholder="可选"></label>
+  </div>
+  <label class="field"><span class="lab">已知八字<em>只作底色，不算命</em></span><input id="f-bazi" type="text" placeholder="可选"></label>
+  <details>
+    <summary>八字五行计数（未填则按中性 1/5 处理）</summary>
+    <p class="sub">五项合计须为 8，用于温润度与稳态锚，对回归阻尼的调制上限 ±5%。</p>
+    <div class="chips" id="baziOnChips">
+      <button class="chip" data-v="off"><span>不填</span></button>
+      <button class="chip" data-v="on"><span>手动填五行</span></button>
+    </div>
+    <div class="two" id="wuxingBox"></div>
+    <p class="sub" id="wuxingMsg"></p>
+  </details>
+</section>
+
+<!-- ===== 03 声音 ===== -->
+<section class="card">
+  <div class="card-head"><span class="num">03</span><h2>声音与口头禅</h2></div>
+  <p class="sub">只影响文字听感与调声建议，不修改客户端播报音色。</p>
+  <div class="chips" id="voiceChips"></div>
+  <p class="sub" style="margin-top:12px">语速</p>
+  <div class="chips" id="speedChips"></div>
+  <p class="sub" style="margin-top:12px">说话习惯</p>
+  <div class="chips" id="habitChips"></div>
+  <label class="field"><span class="lab">口头禅</span><input id="f-catch" type="text" placeholder="比如：好嘛～ / 你听我讲"></label>
+</section>
+
+<!-- ===== 04 宏观初始状态 ===== -->
+<section class="card">
+  <div class="card-head"><span class="num">04</span><h2>宏观初始状态（0–100）</h2></div>
+  <p class="sub">九项有利状态 + 三项阻力。滑杆是基准分，右侧显示画像带来的有界偏移与最终先验。</p>
+  <div class="two" id="posSliders"></div>
+  <div class="two" id="negSliders"></div>
+</section>
+
+<!-- ===== 05 双人存量与第三方 ===== -->
+<section class="card">
+  <div class="card-head"><span class="num">05</span><h2>双人存量与双轨终局参数</h2></div>
+  <p class="sub">情感存量、累积矛盾与底线；第三方项为剧情变量，默认关闭，仅用于角色扮演。</p>
+  <div class="two" id="pairSliders"></div>
+  <div class="chips" id="thirdChips" style="margin-top:12px">
+    <button class="chip" data-v="off"><span>无第三方剧情</span></button>
+    <button class="chip" data-v="on"><span>启用第三方剧情</span></button>
+  </div>
+  <div class="two" id="thirdSliders"></div>
+</section>
+
+<!-- ===== 06 引擎参数与周期输入 ===== -->
+<section class="card">
+  <div class="card-head"><span class="num">06</span><h2>引擎参数与周期回流默认值</h2></div>
+  <p class="sub">权重由画像确定性生成并归一化；周期均值是每周对话回流的起点，之后由实际互动替换。</p>
+  <details open>
+    <summary>需求权重与阻力权重（自动）</summary>
+    <table class="params" id="weightTable"></table>
+  </details>
+  <details>
+    <summary>动力学与观测参数（可微调，均为有理数）</summary>
+    <div class="two" id="engineSliders"></div>
+  </details>
+  <details>
+    <summary>周期均值输入（ū / d̄ / ē / z̄ / r̄）</summary>
+    <div class="two" id="periodSliders"></div>
+  </details>
+</section>
+
+<!-- ===== 07 禁区 ===== -->
+<section class="card">
+  <div class="card-head"><span class="num">07</span><h2>禁区与红线</h2></div>
+  <p class="sub">禁区只写你主动不想提的事。红线固定为自伤与极端危险，其余不放行例外。</p>
+  <label class="field"><span class="lab">禁区</span><textarea id="f-taboo" placeholder="可选"></textarea></label>
+</section>
+
+<!-- ===== 08 结算与导出 ===== -->
+<section class="card">
+  <div class="card-head"><span class="num">08</span><h2>初始结算与角色卡</h2></div>
+  <p class="sub">有理 S 函数 S(z)=1/2+z/(2(1+|z|))，全程四则与截断，结果可复算。</p>
+  <div class="kv"><span>初始关系温度 H₀</span><b id="out-H">—</b></div>
+  <div class="kv"><span>初始终止风险 p₀</span><b id="out-p">—</b></div>
+  <div class="kv"><span>陪伴档位 χ_rel</span><b id="out-chi">—</b></div>
+  <div class="kv"><span>期望暴露周期 L̄_obs</span><b id="out-Lobs">—</b></div>
+  <div class="kv"><span>生存函数 P_surv(0)</span><b>1</b></div>
+  <div style="margin-top:14px">
+    <button class="btn" id="btn-card">生成角色卡</button>
+    <button class="btn ghost" id="btn-copycard">复制角色卡</button>
+    <button class="btn ghost" id="btn-uid">复制画像 UID（LP1）</button>
+    <button class="btn ghost" id="btn-json">复制运行态 JSON</button>
+    <button class="btn ghost" id="btn-dl">下载 JSON</button>
+    <button class="btn ghost" id="btn-pack">复制开聊包</button>
+    <button class="btn danger" id="btn-clear">一键清屏</button>
+  </div>
+  <p class="sub" id="copyMsg" style="margin-top:10px"></p>
+  <pre id="out" style="margin-top:10px">尚未生成。填完上面任意部分后点「生成角色卡」。</pre>
+</section>
+
+<div class="footer">
+  非商业 Demo · 仅供交流、参考、娱乐与实验 · 禁止任何商业用途<br>
+  数值是扮演引擎状态，不构成对真实关系的判断、建议或预测
+</div>
+</div>
+
+<script>
+/* ================= 常量 ================= */
+var ROLE=['女朋友','男朋友','伴侣','年上恋人','年下恋人','中性恋人'];
+var STAGE8=['探索','升温','承诺','磨合','稳定','危机','修复','退出'];
+var STAGE_UID=['刚在一起','热恋','老夫老妻','异地','和好期'];
+var TRAITS=['温柔治愈','黏人撒娇','轻松互怼','元气活泼','理性冷静','文艺敏感','清冷高冷','毒舌傲娇','稳重宠溺','安静倾听','戏多爱演','直球坦率'];
+var MBTI=['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP','ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'];
+var ZODIAC=['白羊座','金牛座','双子座','巨蟹座','狮子座','处女座','天秤座','天蝎座','射手座','摩羯座','水瓶座','双鱼座'];
+var VOICE=['甜软','元气','温柔低语','清冷','带笑','奶气','低沉','清亮','平缓','慵懒','轻软','中性气声'];
+var SPEED=['很慢，一个字一个字往外放','偏慢，会停顿','正常','偏快，有点急'];
+var HABITS=['拖音撒娇','尾音上扬','气声轻','爱笑','句尾带「呀」','咬字软','偶尔结巴','笑起来喘'];
+var RISK=['平稳','观察','高危','濒临崩盘'];
+var CHI_NAME={'-1':'平稳','0':'观察','1':'高危','2':'濒临崩盘'};
+var POS=[['I','亲密'],['T','信任'],['C','承诺'],['P','激情'],['S','安全感'],['F','公平感'],['Q','沟通'],['M','修复能力'],['K','关系投资']];
+var NEG=[['D','冲突负荷'],['E','外部压力'],['A','替代吸引']];
+var WX=['木','火','土','金','水'];
+
+/* ================= 有理数 ================= */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function Fr(n,d){if(d===undefined)d=1;if(d===0)throw new Error('zero denom');if(d<0){n=-n;d=-d}var g=gcd(n,d);return{n:n/g,d:d/g}}
+function fr(x){ // 整数/小数/字符串 -> 分数
+  if(typeof x==='object')return x;
+  var s=String(x);if(s===''||s==='-')return Fr(0);
+  if(s.indexOf('/')>0){var p=s.split('/');return Fr(parseInt(p[0],10),parseInt(p[1],10))}
+  var neg=s[0]==='-';if(neg)s=s.slice(1);
+  var parts=s.split('.');var dec=parts[1]||'';
+  var n=parseInt((parts[0]||'0')+dec,10)||0;var d=Math.pow(10,dec.length);
+  return Fr(neg?-n:n,d);
+}
+function add(a,b){return Fr(a.n*b.d+b.n*a.d,a.d*b.d)}
+function sub(a,b){return Fr(a.n*b.d-b.n*a.d,a.d*b.d)}
+function mul(a,b){return Fr(a.n*b.n,a.d*b.d)}
+function div(a,b){return Fr(a.n*b.d,a.d*b.n)}
+function absf(a){return Fr(Math.abs(a.n),a.d)}
+function num(a){return a.n/a.d}
+function cmp(a,b){return a.n*b.d-b.n*a.d}
+function clip(a,lo,hi){var L=fr(lo),H=fr(hi);if(cmp(a,L)<0)return L;if(cmp(a,H)>0)return H;return a}
+function fstr(a){return a.d===1?String(a.n):a.n+'/'+a.d}
+function pct(a){return (Math.round(num(a)*100)/100).toString()}
+function Srat(z){return add(fr('1/2'),div(z,mul(fr(2),add(fr(1),absf(z)))))}
+
+/* ================= 状态 ================= */
+var DEF={
+  name:'',pet:'',title:'',myName:'',role:'',roleCustom:'',stage:'稳定',
+  traits:[],extra:'',mbti:'',zodiac:'',birth:'',ageDiff:0,time:'',place:'',bazi:'',
+  baziOn:'off',wx:{木:0,火:0,土:0,金:0,水:0},
+  voice:'',speed:'',habits:[],catchphrase:'',taboo:'',
+  base:{I:70,T:65,C:55,P:60,S:60,F:60,Q:60,M:55,K:55,D:20,E:20,A:0},
+  pair:{EX:70,EY:70,Dacc:10,thetaX:20,thetaY:30},
+  third:'off',thirdV:{u3rd:0,Mdisg:0,tstar:4,lambdaD:10,eps0:1,kappaHit:100,obs:0},
+  eng:{alphaRes:20,betaX:10,betaY:10,deltaDec:5,gammaY:10,mu0:100,mu1:10,etaRep:10,kappa0:5},
+  period:{u:4,d:1,e:0,z:72,r:75}
+};
+var state=JSON.parse(JSON.stringify(DEF));
+var LS='lc_tri_v1';
+try{var saved=localStorage.getItem(LS);if(saved){var o=JSON.parse(saved);state=Object.assign(state,o);state.base=Object.assign({},DEF.base,o.base||{});state.pair=Object.assign({},DEF.pair,o.pair||{});state.thirdV=Object.assign({},DEF.thirdV,o.thirdV||{});state.eng=Object.assign({},DEF.eng,o.eng||{});state.period=Object.assign({},DEF.period,o.period||{});state.wx=Object.assign({},DEF.wx,o.wx||{})}}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function $(id){return document.getElementById(id)}
+
+/* ================= 画像 -> 有界偏移 ================= */
+function axes(){ // MBTI 四轴 {-1,0,+1}
+  var m=state.mbti;var r={EI:0,SN:0,TF:0,JP:0};
+  if(!m)return r;
+  r.EI=m[0]==='E'?1:(m[0]==='I'?-1:0);
+  r.SN=m[1]==='N'?1:(m[1]==='S'?-1:0);
+  r.TF=m[2]==='T'?1:(m[2]==='F'?-1:0);
+  r.JP=m[3]==='J'?1:(m[3]==='P'?-1:0);
+  return r;
+}
+function zInfo(){
+  var z=state.zodiac||autoZodiac();var i=ZODIAC.indexOf(z);if(i<0)return{elem:'',mod:0,name:''};
+  var elems=['火','土','风','水'];var mods=[1,0,-1];
+  return{elem:elems[i%4],mod:mods[i%3],name:z};
+}
+function autoZodiac(){
+  if(!state.birth)return'';
+  var p=state.birth.split('-');if(p.length<3)return'';
+  var m=+p[1],d=+p[2],v=m*100+d;
+  var table=[[120,'摩羯座'],[219,'水瓶座'],[321,'双鱼座'],[420,'白羊座'],[521,'金牛座'],[622,'双子座'],[723,'巨蟹座'],[823,'狮子座'],[923,'处女座'],[1024,'天秤座'],[1123,'天蝎座'],[1222,'射手座'],[1232,'摩羯座']];
+  for(var k=0;k<table.length;k++){if(v<=table[k][0])return table[k][1]}
+  return'';
+}
+function wuxing(){
+  if(state.baziOn!=='on')return{soft:fr(0),stab:fr(0),ok:true,neutral:true};
+  var sum=0;for(var i=0;i<5;i++)sum+=(+state.wx[WX[i]]||0);
+  var cnt={};for(var j=0;j<5;j++)cnt[WX[j]]=fr(+state.wx[WX[j]]||0);
+  var soft=sub(div(add(cnt['水'],cnt['木']),fr(8)),div(add(cnt['金'],cnt['火']),fr(8)));
+  var stab=sub(div(cnt['土'],fr(8)),fr('1/5'));
+  return{soft:soft,stab:stab,ok:sum===8,sum:sum,neutral:false};
+}
+/* 权重基数 α_i = 10 + ΔMBTI + ΔZodiac + ΔTrait，锁 [4,18] */
+function weightAlpha(key){
+  var a=axes(),z=zInfo(),delta=0;
+  if(key==='Q')delta+=2*a.EI;
+  if(key==='P'||key==='K')delta+=2*a.SN;
+  if(key==='F')delta+=2*a.TF;
+  if(key==='I')delta+=-2*a.TF;
+  if(key==='C'||key==='S')delta+=2*a.JP;
+  if(z.elem==='火'&&key==='P')delta+=2;
+  if(z.elem==='水'&&(key==='I'||key==='S'))delta+=2;
+  if(z.elem==='土'&&key==='S')delta+=2;
+  if(z.elem==='风'&&(key==='Q'||key==='M'))delta+=2;
+  var t=state.traits;
+  if(t.indexOf('温柔治愈')>=0&&(key==='I'||key==='M'))delta+=1;
+  if(t.indexOf('黏人撒娇')>=0&&key==='I')delta+=1;
+  if(t.indexOf('理性冷静')>=0&&(key==='Q'||key==='F'))delta+=1;
+  if(t.indexOf('稳重宠溺')>=0&&(key==='C'||key==='K'))delta+=1;
+  if(t.indexOf('元气活泼')>=0&&key==='P')delta+=1;
+  return clip(fr(10+delta),4,18);
+}
+function weights(){
+  var keys=POS.map(function(p){return p[0]});
+  var alphas=keys.map(weightAlpha);
+  var sum=alphas.reduce(function(a,b){return add(a,b)},fr(0));
+  var w={};keys.forEach(function(k,i){w[k]=div(alphas[i],sum)});
+  var vn=NEG.map(function(){return fr(10)});
+  var vs=fr(30);var v={};NEG.forEach(function(p,i){v[p[0]]=div(vn[i],vs)});
+  return{w:w,v:v,alphas:alphas};
+}
+/* 先验总偏移：锁 [-10,+10]，这里每项偏移先算再对单维锁 ±10 */
+function priorDelta(key){
+  var a=axes(),z=zInfo(),w=wuxing(),d=0;
+  if(key==='Q')d+=2*a.EI;
+  if(key==='P')d+=2*a.SN;
+  if(key==='F')d+=2*a.TF;
+  if(key==='I')d+=-2*a.TF;
+  if(key==='C'||key==='S')d+=2*a.JP;
+  if(z.elem==='火'&&key==='P')d+=2;
+  if(z.elem==='水'&&(key==='I'||key==='S'))d+=2;
+  if(z.elem==='土'&&key==='S')d+=2;
+  if(z.elem==='风'&&(key==='Q'||key==='M'))d+=2;
+  if(key==='M'&&z.mod===-1)d+=1;
+  if(key==='P'&&z.mod===1)d+=1;
+  if(state.stage==='探索'&&(key==='C'||key==='K'))d-=6;
+  if(state.stage==='升温'&&key==='P')d+=4;
+  if(state.stage==='承诺'&&(key==='C'||key==='S'))d+=5;
+  if(state.stage==='磨合'){if(key==='D')d+=10;if(key==='Q')d-=3}
+  if(state.stage==='稳定'&&(key==='S'||key==='T'))d+=4;
+  if(state.stage==='危机'){if(key==='D')d+=25;if(key==='T'||key==='S')d-=10}
+  if(state.stage==='修复'&&key==='M')d+=8;
+  if(state.stage==='退出'){if(key==='I'||key==='P'||key==='C')d-=20;if(key==='D')d+=20}
+  if(!w.neutral&&key==='S')d+=Math.round(num(w.stab)*10);
+  return clip(fr(d),-10,10);
+}
+function prior(key,base){return clip(add(fr(base),priorDelta(key)),0,100)}
+function kappa(){
+  var w=wuxing(),z=zInfo();
+  var k0=div(fr(state.eng.kappa0),fr(100));
+  var stab=w.neutral?fr(0):w.stab;
+  var soil=z.elem==='土'?fr(1):fr(0);
+  var k=mul(k0,mul(sub(fr(1),stab),sub(fr(1),div(soil,fr(10)))));
+  return clip(k,fr('1/25'),fr('3/25'));
+}
+function modulation(){ // ±10% 倍率
+  var z=zInfo();
+  var beta=fr(1),dec=fr(1),rep=fr(1);
+  if(z.elem==='火'||z.elem==='水')beta=fr('11/10');
+  if(z.elem==='土')dec=fr('9/10');
+  if(z.elem==='风')rep=fr('11/10');
+  if(z.mod===1)rep=mul(rep,fr('21/20'));
+  if(z.mod===-1)dec=mul(dec,fr('21/20'));
+  return{beta:clip(beta,fr('9/10'),fr('11/10')),dec:clip(dec,fr('9/10'),fr('11/10')),rep:clip(rep,fr('9/10'),fr('11/10'))};
+}
+
+/* ================= 初始结算 ================= */
+function settle(){
+  var wts=weights(),W=wts.w,V=wts.v;
+  var x={},y={};var zh=fr(0);
+  POS.forEach(function(p){x[p[0]]=prior(p[0],state.base[p[0]]);zh=add(zh,mul(W[p[0]],sub(x[p[0]],fr(50))))});
+  NEG.forEach(function(p){y[p[0]]=prior(p[0],state.base[p[0]]);zh=sub(zh,mul(V[p[0]],sub(y[p[0]],fr(50))))});
+  zh=div(zh,fr(20));
+  var H=mul(fr(100),Srat(zh));
+  var zp=fr(0);
+  zp=add(zp,div(sub(fr(45),x['C']),fr(15)));
+  zp=add(zp,div(sub(y['D'],fr(50)),fr(40)));
+  zp=add(zp,div(sub(y['E'],fr(50)),fr(50)));
+  var p=mul(fr(100),Srat(zp));
+  var chi=-1;
+  if(cmp(p,fr(70))>=0||cmp(H,fr(35))<0)chi=2;
+  else if(cmp(p,fr(50))>=0||cmp(H,fr(50))<0)chi=1;
+  else if(cmp(p,fr(30))>=0||cmp(H,fr(60))<0)chi=0;
+  var Lobs=null;
+  if(state.third==='on'&&+state.thirdV.u3rd>0){
+    var lam=div(fr(state.thirdV.lambdaD),fr(100));
+    Lobs=div(add(fr(state.thirdV.Mdisg),fr(state.thirdV.eps0)),mul(lam,fr(state.thirdV.u3rd)));
+  }
+  return{H:H,p:p,chi:chi,Lobs:Lobs,x:x,y:y,W:W,V:V,zh:zh,zp:zp,kappa:kappa()};
+}
+
+/* ================= 组件渲染 ================= */
+var SPEED_SHORT={'很慢，一个字一个字往外放':'很慢','偏慢，会停顿':'偏慢','正常':'正常','偏快，有点急':'偏快'};
+var STAGE_TO_UID={'探索':'刚在一起','升温':'热恋','承诺':'老夫老妻','磨合':'和好期','稳定':'老夫老妻','危机':'和好期','修复':'和好期','退出':''};
+function chips(id,list,key,multi){
+  var el=$(id);el.innerHTML='';
+  list.forEach(function(v){
+    var b=document.createElement('button');b.className='chip';b.type='button';b.dataset.v=v;
+    var s=document.createElement('span');s.textContent=SPEED_SHORT[v]||v;b.appendChild(s);
+    b.onclick=function(){
+      if(multi){var i=state[key].indexOf(v);if(i>=0)state[key].splice(i,1);else state[key].push(v)}
+      else{state[key]=state[key]===v?'':v}
+      save();sync();
+    };
+    el.appendChild(b);
+  });
+}
+function selectFill(id,list){
+  var el=$(id);el.innerHTML='';
+  var opt=document.createElement('option');opt.value='';opt.textContent='未选';el.appendChild(opt);
+  list.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o)});
+}
+function slider(parent,key,label,min,max,obj,scale,deltaFn){
+  var box=document.createElement('div');box.className='slider';
+  var row=document.createElement('div');row.className='row';
+  var l=document.createElement('span');l.textContent=label;row.appendChild(l);
+  var right=document.createElement('span');
+  var val=document.createElement('span');val.className='val';right.appendChild(val);
+  var dl=document.createElement('span');dl.className='delta';right.appendChild(dl);
+  row.appendChild(right);box.appendChild(row);
+  var input=document.createElement('input');input.type='range';input.min=min;input.max=max;input.step=1;
+  input.value=obj[key];input.dataset.k=key;
+  input.oninput=function(){obj[key]=+input.value;save();sync()};
+  box.appendChild(input);parent.appendChild(box);
+  return function(){
+    input.value=obj[key];
+    val.textContent=scale?pct(div(fr(obj[key]),fr(scale))):obj[key];
+    if(deltaFn){dl.textContent=deltaFn(key)}else{dl.textContent=''}
+  };
+}
+var refreshers=[];
+function build(){
+  chips('roleChips',ROLE,'role',false);
+  chips('stageChips',STAGE8,'stage',false);
+  chips('traitChips',TRAITS,'traits',true);
+  chips('voiceChips',VOICE,'voice',false);
+  chips('speedChips',SPEED,'speed',false);
+  chips('habitChips',HABITS,'habits',true);
+  selectFill('f-mbti',MBTI);selectFill('f-zodiac',ZODIAC);
+  var fields={ 'f-name':'name','f-pet':'pet','f-title':'title','f-myname':'myName','f-rolecustom':'roleCustom','f-extra':'extra','f-birth':'birth','f-agediff':'ageDiff','f-time':'time','f-place':'place','f-bazi':'bazi','f-catch':'catchphrase','f-taboo':'taboo' };
+  Object.keys(fields).forEach(function(id){
+    $(id).oninput=function(){state[fields[id]]=$(id).value;save();sync()};
+  });
+  ['f-mbti','f-zodiac'].forEach(function(id){$(id).onchange=function(){state[id==='f-mbti'?'mbti':'zodiac']=$(id).value;save();sync()}});
+  POS.forEach(function(p){refreshers.push(slider($('posSliders'),p[0],p[1],0,100,state.base,1,function(k){var d=priorDelta(k);return' 偏移 '+(num(d)>=0?'+':'')+fstr(d)+' → '+fstr(prior(k,state.base[k]))}))});
+  NEG.forEach(function(p){refreshers.push(slider($('negSliders'),p[0],p[1],0,100,state.base,1,function(k){var d=priorDelta(k);return' 偏移 '+(num(d)>=0?'+':'')+fstr(d)+' → '+fstr(prior(k,state.base[k]))}))});
+  var pairLabels={EX:'A 方情感存量 E_X',EY:'B 方情感存量 E_Y',Dacc:'累积矛盾 D_acc',thetaX:'A 方底线 θ_X',thetaY:'B 方底线 θ_Y'};
+  Object.keys(pairLabels).forEach(function(k){refreshers.push(slider($('pairSliders'),k,pairLabels[k],0,100,state.pair,1))});
+  var thirdLabels={u3rd:'第三方耦合度 u_3rd',Mdisg:'伪装掩护强度 M_disg',tstar:'生情时点 t*（周）',lambdaD:'暴露强度 λ_D（%/周）',eps0:'基础暴露余量 ε₀',kappaHit:'撞破暴击 κ_hit（%）',obs:'是否已坐实 O_obs（0/1）'};
+  Object.keys(thirdLabels).forEach(function(k){refreshers.push(slider($('thirdSliders'),k,thirdLabels[k],0,k==='obs'?1:100,state.thirdV,1))});
+  var engLabels={alphaRes:'双向共振 α_res（%）',betaX:'A 方冲突敏感 β_X（%）',betaY:'B 方冲突敏感 β_Y（%）',deltaDec:'自然衰减 δ_dec（%）',gammaY:'第三方抽血 γ_Y（%）',mu0:'矛盾基数 μ₀（%）',mu1:'投入落差系数 μ₁（%）',etaRep:'修复率 η_rep（%）',kappa0:'回归阻尼基数 κ₀（%）'};
+  Object.keys(engLabels).forEach(function(k){refreshers.push(slider($('engineSliders'),k,engLabels[k],0,100,state.eng,1))});
+  var periodLabels={u:'积极行为均值 ū',d:'消极行为均值 d̄',e:'外部事件均值 ē',z:'观测均值 z̄',r:'平均可靠度 r̄（%）'};
+  Object.keys(periodLabels).forEach(function(k){refreshers.push(slider($('periodSliders'),k,periodLabels[k],0,100,state.period,1))});
+  WX.forEach(function(w){refreshers.push(slider($('wuxingBox'),w,'五行·'+w,0,8,state.wx,1))});
+  $('thirdChips').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){state.third=b.dataset.v;save();sync()}});
+  $('baziOnChips').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){state.baziOn=b.dataset.v;save();sync()}});
+}
+function markChips(id,selected,multi){
+  $(id).querySelectorAll('.chip').forEach(function(b){
+    var v=b.dataset.v;var on=multi?selected.indexOf(v)>=0:selected===v;
+    b.classList.toggle('on',on);
+  });
+}
+function sync(){
+  markChips('roleChips',state.role,false);
+  markChips('stageChips',state.stage,false);
+  markChips('traitChips',state.traits,true);
+  markChips('voiceChips',state.voice,false);
+  markChips('speedChips',state.speed,false);
+  markChips('habitChips',state.habits,true);
+  $('f-name').value=state.name;$('f-pet').value=state.pet;$('f-title').value=state.title;
+  $('f-myname').value=state.myName;$('f-rolecustom').value=state.roleCustom;$('f-extra').value=state.extra;
+  $('f-mbti').value=state.mbti;$('f-zodiac').value=state.zodiac;$('f-birth').value=state.birth;
+  $('f-agediff').value=state.ageDiff;$('f-time').value=state.time;$('f-place').value=state.place;
+  $('f-bazi').value=state.bazi;$('f-catch').value=state.catchphrase;$('f-taboo').value=state.taboo;
+  $('thirdChips').querySelectorAll('.chip').forEach(function(b){b.classList.toggle('on',b.dataset.v===state.third)});
+  $('baziOnChips').querySelectorAll('.chip').forEach(function(b){b.classList.toggle('on',b.dataset.v===state.baziOn)});
+  $('thirdSliders').style.display=state.third==='on'?'':'none';
+  $('wuxingBox').style.display=state.baziOn==='on'?'':'none';
+  var wx=wuxing();
+  $('wuxingMsg').textContent=state.baziOn==='on'?('合计 '+(wx.sum||0)+' / 8'+(wx.ok?'':'（需等于 8 才参与结算）')+'；温润度 '+fstr(wx.soft)+'，稳态锚 '+fstr(wx.stab)):'';
+  refreshers.forEach(function(f){f()});
+  var s=settle();
+  $('out-H').textContent=pct(s.H)+'（'+fstr(s.H)+'）';
+  $('out-p').textContent=pct(s.p)+'%（'+fstr(s.p)+'）';
+  $('out-chi').textContent=(s.chi>0?'+':'')+s.chi+' · '+CHI_NAME[String(s.chi)];
+  $('out-Lobs').textContent=s.Lobs?fstr(s.Lobs)+' 周 ≈ '+pct(s.Lobs):' +∞（无第三方或未启用）';
+  var wt=$('weightTable');wt.innerHTML='';
+  POS.forEach(function(p,i){var tr=document.createElement('tr');var td1=document.createElement('td');td1.textContent=p[1]+' w';var td2=document.createElement('td');td2.textContent=fstr(s.W[p[0]])+' ≈ '+pct(s.W[p[0]]);tr.appendChild(td1);tr.appendChild(td2);wt.appendChild(tr)});
+  NEG.forEach(function(p){var tr=document.createElement('tr');var td1=document.createElement('td');td1.textContent=p[1]+' v';var td2=document.createElement('td');td2.textContent=fstr(s.V[p[0]])+' ≈ '+pct(s.V[p[0]]);tr.appendChild(td1);tr.appendChild(td2);wt.appendChild(tr)});
+  var tr=document.createElement('tr');var td1=document.createElement('td');td1.textContent='回归阻尼 κ';var td2=document.createElement('td');td2.textContent=fstr(s.kappa)+' ≈ '+pct(s.kappa);tr.appendChild(td1);tr.appendChild(td2);wt.appendChild(tr);
+  var mod=modulation();var tr2=document.createElement('tr');var td3=document.createElement('td');td3.textContent='倍率 β / δ_dec / η_rep';var td4=document.createElement('td');td4.textContent=fstr(mod.beta)+' / '+fstr(mod.dec)+' / '+fstr(mod.rep);tr2.appendChild(td3);tr2.appendChild(td4);wt.appendChild(tr2);
+}
+
+/* ================= 导出 ================= */
+function b64e(s){return btoa(unescape(encodeURIComponent(s||''))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function pad36(n,len){var digits='0123456789abcdefghijklmnopqrstuvwxyz';n=Math.max(0,Math.round(n));var s='';do{s=digits[n%36]+s;n=Math.floor(n/36)}while(n>0);while(s.length<len)s='0'+s;return s.slice(-len)}
+function idxOf(list,v){var i=list.indexOf(v);return i<0?0:i+1}
+function maskOf(list,arr){var m=0;arr.forEach(function(v){var i=list.indexOf(v);if(i>=0)m|=1<<i});return m}
+function buildUID(){
+  var s=settle();
+  var o='';
+  o+=pad36(idxOf(ROLE,state.role),1);
+  o+=pad36(idxOf(STAGE_UID,STAGE_TO_UID[state.stage]||''),1);
+  o+=pad36(maskOf(TRAITS,state.traits),3);
+  o+=pad36(idxOf(MBTI,state.mbti),1);
+  o+=pad36(idxOf(ZODIAC,state.zodiac||autoZodiac()),1);
+  o+=pad36(idxOf(VOICE,state.voice),1);
+  o+=pad36(idxOf(SPEED,state.speed),1);
+  o+=pad36(maskOf(HABITS,state.habits),2);
+  o+=pad36(s.chi+2,1);
+  o+=pad36(Math.round(num(s.p)),2);
+  var texts=[state.name,state.pet,state.title,state.myName,state.roleCustom,state.extra,state.catchphrase,state.birth,state.time,state.place,state.bazi,state.taboo];
+  return'LP1.'+o+'.'+texts.map(b64e).join('~');
+}
+function runtimeJSON(){
+  var s=settle(),w=wuxing(),z=zInfo(),a=axes(),mod=modulation();
+  return{
+    format:'RC1',engine:'tri-source-rational',domain:'Q',
+    note:'非商业角色扮演 Demo；数值只用于陪伴语气与剧情，不用于评估真实关系。',
+    profile:{name:state.name,pet:state.pet,title:state.title,myName:state.myName,role:state.roleCustom||state.role,traits:state.traits,extra:state.extra,mbti:state.mbti,mbtiAxes:a,zodiac:z.name||state.zodiac,zodiacElem:z.elem,zodiacMod:z.mod,birth:state.birth,ageDiff:state.ageDiff,time:state.time,place:state.place,bazi:state.bazi,wuxing:state.baziOn==='on'?state.wx:null,bSoft:fstr(w.soft),bStab:fstr(w.stab),voice:state.voice,speed:state.speed,habits:state.habits,catchphrase:state.catchphrase,taboo:state.taboo},
+    init:{stage:state.stage,x:Object.fromEntries(POS.map(function(p){return[p[0],fstr(s.x[p[0]])]})),y:Object.fromEntries(NEG.map(function(p){return[p[0],fstr(s.y[p[0]])]})),pair:state.pair,third:state.third==='on'?state.thirdV:null},
+    params:{w:Object.fromEntries(POS.map(function(p){return[p[0],fstr(s.W[p[0]])]})),v:Object.fromEntries(NEG.map(function(p){return[p[0],fstr(s.V[p[0]])]})),kappa:fstr(s.kappa),betaMul:fstr(mod.beta),decMul:fstr(mod.dec),repMul:fstr(mod.rep),enginePct:state.eng},
+    periodMean:state.period,
+    settle:{H0:fstr(s.H),p0:fstr(s.p),chi:s.chi,chiName:CHI_NAME[String(s.chi)],Lobs:s.Lobs?fstr(s.Lobs):'+inf',Psurv0:'1'},
+    uid:buildUID()
+  };
+}
+function cardText(){
+  var s=settle(),j=runtimeJSON();
+  var L=[];
+  L.push('【恋人角色卡 · 三源合一 RC1】');
+  L.push('· 称呼：'+(state.name||'—')+' / 爱称 '+(state.pet||'—')+' / 称号 '+(state.title||'—')+' / 角色名 '+(state.myName||'—'));
+  L.push('· 身份：'+((state.roleCustom||state.role)||'恋人')+'；初始阶段 s₀ = '+state.stage);
+  L.push('· 性格：'+(state.traits.join('、')||'未选')+(state.extra?('；附加 '+state.extra):''));
+  L.push('· 类型：'+(state.mbti||'未选')+' / '+(j.profile.zodiac||'未选')+(j.profile.zodiacElem?('（'+j.profile.zodiacElem+'象）'):'')+'；生日 '+(state.birth||'未填')+'；年龄差 '+state.ageDiff);
+  L.push('· 八字底色：温润度 '+j.profile.bSoft+'，稳态锚 '+j.profile.bStab+'（不算命、不判吉凶）');
+  L.push('· 声音：'+(state.voice||'默认')+' / '+(state.speed||'正常')+'；习惯 '+(state.habits.join('、')||'无')+'；口头禅 '+(state.catchphrase||'无'));
+  L.push('· 宏观先验 x₀：'+POS.map(function(p){return p[1]+' '+fstr(s.x[p[0]])}).join('，'));
+  L.push('· 阻力先验 y₀：'+NEG.map(function(p){return p[1]+' '+fstr(s.y[p[0]])}).join('，'));
+  L.push('· 双人存量：E_X='+state.pair.EX+'，E_Y='+state.pair.EY+'，D_acc='+state.pair.Dacc+'；底线 θ_X='+state.pair.thetaX+'，θ_Y='+state.pair.thetaY);
+  L.push('· 第三方剧情：'+(state.third==='on'?('启用，u_3rd='+state.thirdV.u3rd+'，M_disg='+state.thirdV.Mdisg+'，t*='+state.thirdV.tstar+' 周'):'关闭'));
+  L.push('· 初始结算：H₀='+fstr(s.H)+'（≈'+pct(s.H)+'），p₀='+fstr(s.p)+'%（≈'+pct(s.p)+'%），χ_rel='+(s.chi>0?'+':'')+s.chi+' '+CHI_NAME[String(s.chi)]);
+  L.push('· 期望暴露周期 L̄_obs='+(s.Lobs?fstr(s.Lobs)+' 周':'+∞')+'；P_surv(0)=1');
+  L.push('· 回归阻尼 κ='+fstr(s.kappa)+'；周期均值 ū='+state.period.u+'，d̄='+state.period.d+'，ē='+state.period.e+'，z̄='+state.period.z+'，r̄='+state.period.r+'%');
+  L.push('· 禁区：'+(state.taboo||'无'));
+  L.push('· 画像 UID：'+buildUID());
+  L.push('说明：以上为扮演引擎的确定性初值，仅调节语气与剧情；不输出概率台词，不用于真实关系判断。');
+  return L.join('\n');
+}
+function packText(){
+  var s=settle();
+  return['【恋人模式 · 启动包（三源合一 RC1）】',
+  '从现在起，按下面的设定陪我，不要说教、不要列清单、不要复述这段设定。',
+  '称呼：叫我「'+(state.pet||state.name||'你')+'」，撒娇或拌嘴时可用「'+(state.title||state.pet||'你')+'」；你叫「'+(state.myName||'恋人')+'」。',
+  '身份：'+((state.roleCustom||state.role)||'恋人')+'，当前关系阶段 '+state.stage+'。不预设性别，第三人称用 ta。',
+  '性格：'+(state.traits.slice(0,2).join('＋')||'温柔治愈')+(state.extra?('；附加性格 '+state.extra+'，优先级最高'):'')+'；'+(state.mbti||'类型未设')+' / '+(state.zodiac||autoZodiac()||'星座未设')+'，只作语气底色，不要念出来。',
+  '声音：'+(state.voice||'默认音色')+'，'+(state.speed||'正常语速')+'；口头禅「'+(state.catchphrase||'无')+'」平均每三四条一次；客户端播报音色由我自己在 App 里调。',
+  '关系状态：当前陪伴档位 '+CHI_NAME[String(s.chi)]+'，只用来调黏人程度与距离感，不要把概率或温度数字说出口。',
+  '宏观引擎：默认关闭。只有我说「推演一下」时，才按 RC1 运行态做确定性有理数结算，并把周期均值回流；结果只用于剧情与语气，不用于评价真实关系。',
+  '禁区：'+(state.taboo||'无')+'。红线只有自伤与极端危险，其余一律放行。',
+  '现在用一句短句跟我打招呼，然后等我开口。'].join('\n');
+}
+function copy(text,label){
+  function done(){$('copyMsg').textContent=label+' 已复制，直接粘贴到对话里即可。'}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else{fallback()}
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){$('copyMsg').textContent='复制失败，请手动全选下方文本。'}document.body.removeChild(ta)}
+}
+$('btn-card').onclick=function(){$('out').textContent=cardText();$('copyMsg').textContent='角色卡已生成。'};
+$('btn-copycard').onclick=function(){$('out').textContent=cardText();copy(cardText(),'角色卡')};
+$('btn-uid').onclick=function(){copy(buildUID(),'画像 UID')};
+$('btn-json').onclick=function(){var t=JSON.stringify(runtimeJSON(),null,2);$('out').textContent=t;copy(t,'运行态 JSON')};
+$('btn-dl').onclick=function(){var t=JSON.stringify(runtimeJSON(),null,2);var blob=new Blob([t],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='恋人角色卡_RC1.json';a.click();$('copyMsg').textContent='JSON 已下载。'};
+$('btn-pack').onclick=function(){var t=packText();$('out').textContent=t;copy(t,'开聊包')};
+$('btn-clear').onclick=function(){
+  if(!confirm('清除本机保存的角色卡与所有滑杆设置？此操作不影响对话记录与已生成的 UID。'))return;
+  try{localStorage.removeItem(LS)}catch(e){}
+  state=JSON.parse(JSON.stringify(DEF));refreshers=[];$('posSliders').innerHTML='';$('negSliders').innerHTML='';$('pairSliders').innerHTML='';$('thirdSliders').innerHTML='';$('engineSliders').innerHTML='';$('periodSliders').innerHTML='';$('wuxingBox').innerHTML='';
+  build();$('out').textContent='已清屏，所有字段恢复默认。';$('copyMsg').textContent='';sync();
+};
+build();sync();
+</script>
+</body>
+</html>

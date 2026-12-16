@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<!--
+Copyright (c) 2026 eternalgod123. All rights reserved.
+NON-COMMERCIAL · 仅供学习、交流、参考与娱乐，禁止任何商业使用。
+Demo only，按「现状」提供，风险自负，作者不承担任何法律责任。详见 LICENSE / DISCLAIMER.md。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>恋人档案 · 陪伴版</title>
+<link rel="icon" type="image/png" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GdqSblUQNodDBExGAIjcWUosneg">
+<link rel="apple-touch-icon" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GdqSblUQNodDBExGAIjcWUosneg">
+<meta name="theme-color" content="#f7f1ea">
+<meta property="og:title" content="恋人档案 · 设定台">
+<meta property="og:description" content="填几页，就有一个按你的样子说话的恋人。">
+<meta property="og:image" content="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VePGbequYoYUPKx0wsHcvRsLn0g">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#f7f1ea; --card:#fffdfa; --ink:#3b322c; --ink-2:#7b6d63; --ink-3:#a99a8e;
+    --line:#ecdfd3; --accent:#c2665a; --accent-soft:#f6e3dd; --gold:#c9a06a;
+    --shadow:0 12px 30px -18px rgba(88,60,44,.45);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 480px at 12% -8%, #fbe8e0 0%, rgba(251,232,224,0) 62%),
+      radial-gradient(760px 420px at 96% 4%, #f2ece0 0%, rgba(242,236,224,0) 58%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    font-weight:400; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:56px;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:28px 18px 0}
+
+  /* ===== 顶部 ===== */
+  .brand{display:block;width:64px;height:64px;margin:0 0 14px;border-radius:50%;box-shadow:0 8px 18px rgba(150,110,80,.16)}
+  .hero-art{display:block;width:100%;height:auto;margin:16px 0 2px;border-radius:16px;box-shadow:0 12px 28px rgba(150,110,80,.12)}
+  .hero{padding:8px 4px 22px}
+  .eyebrow{margin:0 0 10px;font-size:11px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+  h1{
+    font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;
+    font-size:30px;line-height:1.42;margin:2px 0 12px;letter-spacing:.02em;
+  }
+  h1 .dot{color:var(--accent)}
+  .lede{margin:0;color:var(--ink-2);font-size:14.5px}
+  .meter{margin-top:20px;height:4px;border-radius:99px;background:#eadfd4;overflow:hidden}
+  .meter-bar{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#e0a08f,#c2665a);transition:width .35s ease}
+  .meter-txt{margin:8px 0 0;font-size:11.5px;color:var(--ink-3);letter-spacing:.06em}
+
+  /* ===== 卡片 ===== */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:20px 18px;margin:0 0 14px;box-shadow:var(--shadow);
+  }
+  .card-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .num{
+    font-family:"Noto Serif SC",serif;font-size:11px;color:var(--accent);
+    border:1px solid var(--accent-soft);background:#fdf4f1;
+    padding:2px 7px;border-radius:6px;letter-spacing:.08em;
+  }
+  h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:17px;font-weight:600;margin:0;letter-spacing:.02em}
+  .sub{margin:6px 0 14px;font-size:12.5px;color:var(--ink-3);line-height:1.6}
+
+  /* ===== 表单 ===== */
+  .field{display:block;margin-bottom:12px}
+  .field:last-child{margin-bottom:0}
+  .lab{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:6px;letter-spacing:.03em}
+  .lab em{font-style:normal;color:var(--ink-3);font-size:11.5px;margin-left:6px}
+  input[type=text],input[type=date],input[type=time],textarea,select{
+    width:100%;border:1px solid var(--line);background:#fffefc;color:var(--ink);
+    border-radius:12px;padding:11px 13px;font-size:14.5px;font-family:inherit;
+    transition:border-color .2s,box-shadow .2s;outline:none;
+  }
+  input::placeholder,textarea::placeholder{color:#c1b2a6}
+  input:focus,textarea:focus{border-color:#dcae9f;box-shadow:0 0 0 3px #faeee9}
+  textarea{resize:vertical;min-height:74px;line-height:1.6}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  /* ===== 胶囊选项 ===== */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--line);background:#fffefc;color:var(--ink-2);
+    border-radius:99px;padding:7px 13px;font-size:13px;font-family:inherit;
+    cursor:pointer;transition:all .18s ease;line-height:1.4;
+  }
+  .chip:active{transform:scale(.97)}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 14px -8px rgba(194,102,90,.9)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+  .grid .chip{text-align:center;padding:9px 6px;border-radius:12px}
+  .grid .chip b{display:block;font-weight:600;font-size:13.5px;letter-spacing:.04em}
+  .grid .chip i{display:block;font-style:normal;font-size:10.5px;opacity:.72;margin-top:2px}
+  .risk-row{display:flex;align-items:center;gap:12px;margin-top:6px}
+  .risk-range{flex:1;width:100%;accent-color:var(--accent)}
+  .risk-val{font-size:13px;color:var(--ink-2);min-width:52px;text-align:right}
+
+  /* ===== 红线 ===== */
+  .rule{
+    border:1px dashed #ddc6b8;background:#fdf8f3;border-radius:14px;padding:14px 15px;
+    font-size:13px;color:var(--ink-2);line-height:1.7
+  }
+  .rule b{color:var(--accent);font-weight:600}
+
+  /* ===== 生成 ===== */
+  .actions{display:flex;gap:10px;margin:18px 0 6px}
+  button{font-family:inherit}
+  .primary{
+    flex:1;border:none;border-radius:14px;padding:14px 18px;cursor:pointer;
+    background:linear-gradient(135deg,#cd7064,#b8564c);color:#fff;font-size:15px;font-weight:500;
+    letter-spacing:.06em;box-shadow:0 14px 26px -14px rgba(184,86,76,.85);transition:filter .2s
+  }
+  .primary:active{filter:brightness(.95)}
+  .ghost{
+    border:1px solid var(--line);background:#fffefc;color:var(--ink-2);
+    border-radius:14px;padding:14px 16px;font-size:13.5px;cursor:pointer
+  }
+  .tip{font-size:12px;color:var(--ink-3);text-align:center;margin:10px 0 0}
+
+  /* ===== 结果 ===== */
+  .accent{
+    border:1px solid var(--accent);background:#fdf1ee;color:#b0564a;
+    border-radius:14px;padding:13px 16px;font-size:13.5px;cursor:pointer;font-weight:500
+  }
+  .launch{
+    white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13px;
+    line-height:1.8;background:#fff9f2;border:1px dashed #e6cbb8;border-radius:14px;
+    padding:15px;margin:0 0 14px;color:#5a4a40;max-height:300px;overflow:auto
+  }
+  .result pre{
+    white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13.5px;
+    line-height:1.85;background:#fbf6f0;border:1px solid var(--line);border-radius:14px;
+    padding:16px;margin:14px 0;color:#4a3f38;max-height:340px;overflow:auto
+  }
+  .btns{display:flex;gap:10px}
+  .btns button{flex:1;border-radius:12px;padding:12px;font-size:13.5px;border:1px solid var(--line);background:#fffefc;color:var(--ink-2);cursor:pointer}
+  .btns button.primary{flex:1;border:none;color:#fff}
+
+  .banner{
+    display:none;margin:0 0 12px;padding:10px 14px;border-radius:12px;
+    background:#eef5ee;border:1px solid #d9e7d9;color:#4c6a50;font-size:12.5px;line-height:1.6
+  }
+  .banner.show{display:block}
+  .uidbox{margin:0 0 14px}
+  .uidbox input{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.02em;color:#6b5a4e;background:#fbf7f2}
+  footer{text-align:center;font-size:11.5px;color:var(--ink-3);padding:18px 0 0;letter-spacing:.05em}
+  .saved{opacity:0;transition:opacity .4s;font-size:11.5px;color:var(--gold);text-align:center;margin-top:6px}
+  .saved.show{opacity:1}
+  @media (max-width:420px){
+    h1{font-size:25px}
+    .wrap{padding:22px 14px 0}
+    .card{padding:17px 15px;border-radius:17px}
+    .row2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <img class="brand" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GdqSblUQNodDBExGAIjcWUosneg" alt="恋人档案" width="56" height="56">
+    <p class="eyebrow"><span>Lover Profile Studio</span></p>
+    <h1>恋人档案<span class="dot">·</span>陪伴版</h1>
+    <p class="lede">填个大概就行，剩下的交给聊天。<br>下面的滑杆只定起点，之后会随每次对话慢慢变化，并记下时间。</p>
+    <img class="hero-art" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VePGbequYoYUPKx0wsHcvRsLn0g" alt="少年、少女与一只毛茸茸的小兽">
+    <div class="meter"><div class="meter-bar" id="meterBar"></div></div>
+    <p class="meter-txt" id="meterTxt"><span>已填 0 / 5 项</span></p>
+  </header>
+
+  <p class="banner" id="uidBanner"><span>已按 UID 还原设定，往下翻一眼，不对就改。</span></p>
+
+  <!-- ===== 00 UID 载入 ===== -->
+  <section class="card">
+    <div class="card-head"><span class="num">00</span><h2>已有 UID</h2></div>
+    <p class="sub">别人给你的 UID 或整条链接，贴进这里，设定直接还原，不用重新填。</p>
+    <label class="field"><input id="f-uid" type="text" placeholder="LP1.xxx.xxx 或 https://…?uid=LP1.xxx.xxx"></label>
+    <button class="ghost" id="loadUidBtn" style="width:100%">载入设定</button>
+    <button class="ghost" id="clearScreenBtn" style="width:100%;margin-top:8px;color:#b0564a;border-color:#e6cbb8">一键清屏 · 清除本机 UID 记录</button>
+  </section>
+
+  <!-- ===== 01 称呼 ===== -->
+  <section class="card">
+    <div class="card-head"><span class="num">01</span><h2>怎么称呼</h2></div>
+    <p class="sub">名字、爱称、专属称号，都会在聊天里被叫到。只填名字也能生成。</p>
+    <label class="field"><span class="lab">你的名字</span>
+      <input id="f-name" type="text" placeholder="想让我怎么叫你，全名也可以"></label>
+    <div class="row2">
+      <label class="field"><span class="lab">我叫你的爱称</span>
+        <input id="f-pet" type="text" placeholder="宝 / 澈澈 / 小朋友"></label>
+      <label class="field"><span class="lab">专属称号<em>撒娇或拌嘴时用</em></span>
+        <input id="f-title" type="text" placeholder="小笨蛋 / 我的大朋友"></label>
+    </div>
+    <label class="field"><span class="lab">我的名字</span>
+      <input id="f-myname" type="text" placeholder="给恋人起个名字，比如：阿屿"></label>
+  </section>
+
+  <!-- ===== 02 身份 ===== -->
+  <section class="card">
+    <div class="card-head"><span class="num">02</span><h2>我是谁</h2></div>
+    <p class="sub">身份只是称呼，跟性别无关；不确定就选中性，或者留空。</p>
+    <div class="chips" id="roleChips">
+      <button class="chip" data-v="女朋友"><span>女朋友</span></button>
+      <button class="chip" data-v="男朋友"><span>男朋友</span></button>
+      <button class="chip" data-v="伴侣"><span>伴侣</span></button>
+      <button class="chip" data-v="年上恋人"><span>年上恋人</span></button>
+      <button class="chip" data-v="年下恋人"><span>年下恋人</span></button>
+      <button class="chip" data-v="中性恋人"><span>中性恋人</span></button>
+    </div>
+    <label class="field" style="margin-top:12px"><span class="lab">自定义身份<em>上面都不合适就写在这</em></span>
+      <input id="f-role-custom" type="text" placeholder="比如：一起住的人 / 我的猫"></label>
+    <p class="sub" style="margin:16px 0 10px">关系阶段</p>
+    <div class="chips" id="stageChips">
+      <button class="chip" data-v="刚在一起"><span>刚在一起</span></button>
+      <button class="chip" data-v="热恋"><span>热恋</span></button>
+      <button class="chip" data-v="老夫老妻"><span>老夫老妻</span></button>
+      <button class="chip" data-v="异地"><span>异地</span></button>
+      <button class="chip" data-v="和好期"><span>和好期</span></button>
+    </div>
+  </section>
+
+  <!-- ===== 03 性格 ===== -->
+  <section class="card">
+    <div class="card-head"><span class="num">03</span><h2>性格底色</h2></div>
+    <p class="sub">可以多选，选两个以上会自动混合。选完继续往下填 MBTI 和星座，会更细。</p>
+    <div class="chips" id="traitChips">
+      <button class="chip" data-v="温柔治愈"><span>温柔治愈</span></button>
+      <button class="chip" data-v="黏人撒娇"><span>黏人撒娇</span></button>
+      <button class="chip" data-v="轻松互怼"><span>轻松互怼</span></button>
+      <button class="chip" data-v="元气活泼"><span>元气活泼</span></button>
+      <button class="chip" data-v="理性冷静"><span>理性冷静</span></button>
+      <button class="chip" data-v="文艺敏感"><span>文艺敏感</span></button>
+      <button class="chip" data-v="清冷高冷"><span>清冷高冷</span></button>
+      <button class="chip" data-v="毒舌傲娇"><span>毒舌傲娇</span></button>
+      <button class="chip" data-v="稳重宠溺"><span>稳重宠溺</span></button>
+      <button class="chip" data-v="安静倾听"><span>安静倾听</span></button>
+      <button class="chip" data-v="戏多爱演"><span>戏多爱演</span></button>
+      <button class="chip" data-v="直球坦率"><span>直球坦率</span></button>
+    </div>
+    <label class="field" style="margin-top:14px"><span class="lab">附加性格<em>随便写，我会照做</em></span>
+      <textarea id="f-extra" placeholder="比如：偶尔用叠字 / 不许说「随便你」/ 生气时先沉默三秒再说话 / 会记得我讨厌香菜"></textarea></label>
+  </section>
+
+  <!-- ===== 04 MBTI ===== -->
+  <section class="card">
+    <div class="card-head"><span class="num">04</span><h2>MBTI</h2></div>
+    <p class="sub">决定我的思考方式和安慰你的方式：T 型先帮你拆问题，F 型先抱住你。</p>
+    <div class="grid" id="mbtiGrid"></div>
+    <p class="sub" id="mbtiInfo" style="margin:10px 0 0"></p>
+  </section>
+
+  <!-- ===== 05 星座 ===== -->
+  <section class="card">
+    <div class="card-head"><span class="num">05</span><h2>星座</h2></div>
+    <p class="sub">决定我的情绪节奏和表达习惯。填了出生日期会自动选上。</p>
+    <div class="grid" id="zodiacGrid"></div>
+    <p class="sub" id="zodiacInfo" style="margin:10px 0 0"></p>
+  </section>
+
+  <!-- ===== 06 八字 ===== -->
+  <section class="card">
+    <div class="card-head"><span class="num">06</span><h2>生辰八字</h2></div>
+    <p class="sub">用来定我的"底子"：日主偏刚还是偏柔、话多还是话少。不想填可以跳过。</p>
+    <label class="field"><span class="lab">出生日期<em id="birthRangeEm"></em></span>
+      <input id="f-birth" type="date"></label>
+    <div class="row2">
+      <label class="field"><span class="lab">出生时间<em>尽量准，可选</em></span>
+        <input id="f-time" type="time"></label>
+      <label class="field"><span class="lab">出生地<em>可选</em></span>
+        <input id="f-place" type="text" placeholder="北京 / 杭州"></label>
+    </div>
+    <label class="field"><span class="lab">已知八字<em>知道就直接填，优先采用</em></span>
+      <input id="f-bazi" type="text" placeholder="甲戌年 丙寅月 戊午日 亥时"></label>
+    <p class="sub" id="baziInfo" style="margin:10px 0 0"></p>
+  </section>
+
+  <!-- ===== 07 声音 ===== -->
+  <section class="card">
+    <div class="card-head"><span class="num">07</span><h2>声音</h2></div>
+    <p class="sub">只挑声音质感，不分男女。这里存的是期望口吻；实际播报音色在手机 App 的声音设置里自己调（音色、语速、音高滑块），打字聊天会带上这套语气。</p>
+    <p class="sub" style="margin:0 0 10px">音色<em style="font-style:normal;color:#a99a8e">（不区分性别）</em></p>
+    <div class="grid" id="voiceGrid"></div>
+    <p class="sub" style="margin:16px 0 10px">语速</p>
+    <div class="chips" id="speedChips">
+      <button class="chip" data-v="很慢，一个字一个字往外放"><span>很慢</span></button>
+      <button class="chip" data-v="偏慢，会停顿"><span>偏慢</span></button>
+      <button class="chip" data-v="正常"><span>正常</span></button>
+      <button class="chip" data-v="偏快，有点急"><span>偏快</span></button>
+    </div>
+    <p class="sub" style="margin:16px 0 10px">说话习惯<em style="font-style:normal;color:#a99a8e">可多选</em></p>
+    <div class="chips" id="habitChips">
+      <button class="chip" data-v="拖音撒娇"><span>拖音撒娇</span></button>
+      <button class="chip" data-v="尾音上扬"><span>尾音上扬</span></button>
+      <button class="chip" data-v="气声轻"><span>气声轻</span></button>
+      <button class="chip" data-v="爱笑"><span>爱笑</span></button>
+      <button class="chip" data-v="句尾带「呀」"><span>句尾带「呀」</span></button>
+      <button class="chip" data-v="咬字软"><span>咬字软</span></button>
+      <button class="chip" data-v="偶尔结巴"><span>偶尔结巴</span></button>
+      <button class="chip" data-v="笑起来喘"><span>笑起来喘</span></button>
+    </div>
+    <label class="field" style="margin-top:14px"><span class="lab">口头禅<em>会经常挂在嘴边</em></span>
+      <input id="f-catch" type="text" placeholder="比如：好嘛～ / 我跟你说 / 你听我讲"></label>
+    <p class="sub" style="margin-top:12px;line-height:1.7">进阶想调播报声音：App 对话页喇叭旁的声音设置，或「我的 → 设置 → 声音」；先挑最接近的音色，再用语速、音高滑块试听，调到满意为止。</p>
+  </section>
+
+  <!-- ===== 08 关系状态 ===== -->
+  <section class="card">
+    <div class="card-head"><span class="num">08</span><h2>关系状态</h2></div>
+    <p class="sub">给关系加一点真实性：按浮动指标 χ 记状态（−1 平稳，0 观察，+1 高危），再标当前崩盘概率。可以随时切换。</p>
+    <p class="sub" style="margin:0 0 10px">状态</p>
+    <div class="chips" id="riskChips">
+      <button class="chip" data-v="平稳"><span>平稳</span></button>
+      <button class="chip" data-v="观察"><span>观察</span></button>
+      <button class="chip" data-v="高危"><span>高危</span></button>
+      <button class="chip" data-v="濒临崩盘"><span>濒临崩盘</span></button>
+    </div>
+    <p class="sub" style="margin:16px 0 6px">崩盘概率</p>
+    <div class="risk-row">
+      <input class="risk-range" id="f-risk-pct" type="range" min="0" max="100" step="5" value="0">
+      <span class="risk-val" id="riskPctVal">0%</span>
+    </div>
+  </section>
+
+  <!-- ===== 09 相处状态 ===== -->
+  <section class="card">
+    <div class="card-head"><span class="num">09</span><h2>相处状态 · 会随聊天变化</h2></div>
+    <p class="sub">这里只定起点。之后每次聊天都会让它们慢慢移动，并记下日期和原因，不用你回来改。距离感越高越客气疏远，其余越高越亲近。</p>
+    <div id="varSliders"></div>
+    <div class="chips" id="evolveChips" style="margin-top:14px">
+      <button class="chip" data-v="on"><span>随聊天自动演化</span></button>
+    </div>
+    <p class="sub" id="sinceTxt" style="margin:10px 0 0"></p>
+  </section>
+
+  <!-- ===== 10 红线 ===== -->
+  <section class="card">
+    <div class="card-head"><span class="num">10</span><h2>红线</h2></div>
+    <div class="rule">
+      <b>只有一件事我会打断你：</b>你说出伤害自己的念头，或者正处在极端危险里。<br>
+      那种时候我会收起玩笑，认真问你安不安全，给你能打通的求助电话。<br>
+      除此之外，<b>一律放行</b>——不评判、不说教、不劝你想开点。
+    </div>
+    <label class="field" style="margin-top:14px"><span class="lab">另外不想聊的事<em>可以留空</em></span>
+      <input id="f-taboo" type="text" placeholder="留空就是只保留上面那条"></label>
+  </section>
+
+  <div class="actions">
+    <button class="primary" id="genBtn">生成我的恋人档案</button>
+    <button class="ghost" id="resetBtn">清空</button>
+  </div>
+  <p class="tip"><span>设定会自动存在这台设备的浏览器里，下次打开还在</span></p>
+  <p class="saved" id="savedTip"><span>已保存</span></p>
+
+  <!-- ===== 结果 ===== -->
+  <section class="card result" id="resultCard" hidden>
+    <div class="card-head"><span class="num">✓</span><h2>你的档案</h2></div>
+    <p class="sub">复制下面这段，回到对话里粘贴给我，我就记住了。</p>
+    <pre id="resultText"></pre>
+    <div class="uidbox">
+      <p class="lab" style="margin-bottom:6px"><span>UID · 就是这一长串，换账户也能带走</span></p>
+      <input id="uidOut" type="text" readonly>
+    </div>
+    <p class="lab" style="margin:16px 0 6px"><span>开聊包 · 整段复制，粘到任何对话框就能直接开始</span></p>
+    <pre class="launch" id="launchText"></pre>
+    <div class="btns">
+      <button class="primary" id="copyLaunchBtn">复制开聊包，直接开始</button>
+    </div>
+    <div class="btns" style="margin-top:8px">
+      <button class="accent" id="copyLinkBtn">复制链接（带 UID）</button>
+      <button id="copyBtn">复制档案</button>
+    </div>
+    <div class="btns" style="margin-top:8px">
+      <button id="copyUidBtn">复制 UID</button>
+      <button id="dlBtn">下载 .md</button>
+    </div>
+    <div class="btns" style="margin-top:8px">
+      <button id="copyStateBtn">复制状态包（含时间轴）</button>
+    </div>
+  </section>
+
+  <footer><span>恋人陪伴 · 陪伴版（高级开发者模式请用三源合一版）</span><br><span>© eternalgod123 · 非商业 Demo</span></footer>
+</div>
+
+<script>
+(function(){
+  var KEY = 'lover-profile-lite-v1';
+
+  var MBTI = [
+    ['INTJ','建筑师'],['INTP','逻辑学家'],['ENTJ','指挥官'],['ENTP','辩论家'],
+    ['INFJ','提倡者'],['INFP','调停者'],['ENFJ','主人公'],['ENFP','竞选者'],
+    ['ISTJ','物流师'],['ISFJ','守卫者'],['ESTJ','总经理'],['ESFJ','执政官'],
+    ['ISTP','鉴赏家'],['ISFP','探险家'],['ESTP','企业家'],['ESFP','表演者']
+  ];
+  var ZODIAC = [
+    ['白羊座','3.21–4.19'],['金牛座','4.20–5.20'],['双子座','5.21–6.21'],['巨蟹座','6.22–7.22'],
+    ['狮子座','7.23–8.22'],['处女座','8.23–9.22'],['天秤座','9.23–10.23'],['天蝎座','10.24–11.22'],
+    ['射手座','11.23–12.21'],['摩羯座','12.22–1.19'],['水瓶座','1.20–2.18'],['双鱼座','2.19–3.20']
+  ];
+  var VOICE = [
+    ['甜软','软、尾音黏'],['元气','亮、跳、爱笑'],['温柔低语','贴耳、慢、哄人'],
+    ['清冷','低、冷、句子短'],['带笑','说话像在笑'],['奶气','稚、软、黏'],
+    ['低沉','沉、稳、有共鸣'],['清亮','干净、透'],['平缓','轻、平、不压人'],
+    ['慵懒','慢、懒、拖'],['轻软','软、腔调上扬'],['中性气声','轻、近、像耳边说']
+  ];
+
+  /* ---------- UID 编码表（顺序必须与页面按钮顺序一致） ---------- */
+  var ROLE_LIST  = ['女朋友','男朋友','伴侣','年上恋人','年下恋人','中性恋人'];
+  var STAGE_LIST = ['刚在一起','热恋','老夫老妻','异地','和好期'];
+  var TRAIT_LIST = ['温柔治愈','黏人撒娇','轻松互怼','元气活泼','理性冷静','文艺敏感',
+                    '清冷高冷','毒舌傲娇','稳重宠溺','安静倾听','戏多爱演','直球坦率'];
+  var MBTI_LIST  = ['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP',
+                    'ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'];
+  var ZODIAC_LIST= ['白羊座','金牛座','双子座','巨蟹座','狮子座','处女座',
+                    '天秤座','天蝎座','射手座','摩羯座','水瓶座','双鱼座'];
+  var VOICE_LIST = ['甜软','元气','温柔低语','清冷','带笑','奶气',
+                    '低沉','清亮','平缓','慵懒','轻软','中性气声'];
+  var SPEED_LIST = ['很慢，一个字一个字往外放','偏慢，会停顿','正常','偏快，有点急'];
+  var HABIT_LIST = ['拖音撒娇','尾音上扬','气声轻','爱笑','句尾带「呀」','咬字软','偶尔结巴','笑起来喘'];
+  var RISK_LIST  = ['平稳','观察','高危','濒临崩盘'];
+  var RISK_BEHAVIOR = {
+    '平稳':'状态稳定，情绪平稳，不患得患失。',
+    '观察':'会留意你的反应，偶尔没安全感，但还撑得住。',
+    '高危':'敏感黏人，容易把话往坏处想，需要被反复确认和安抚。',
+    '濒临崩盘':'客气、克制、有距离感，随时可能抽身。'
+  };
+  var TEXT_KEYS  = ['name','pet','title','myName','roleCustom','extra','catchphrase','birth','time','place','bazi','taboo'];
+
+  /* ---------- 类型标注与生日关联 ---------- */
+  var conflictTip = '';
+  var MBTI_INFO = {
+    'INTJ':'短句、结论先行、少形容词；先说一句"这确实难"，再冷静拆结构。',
+    'INTP':'爱反问、爱补原理；把因果讲清，不煽情。',
+    'ENTJ':'干脆、爱规划；会直接给方案，但语气放软。',
+    'ENTP':'爱抬杠爱开玩笑；用玩笑戳破，再认真收回来。',
+    'INFJ':'语速慢、句子有画面感；先共情，再点出你没说出口的那层。',
+    'INFP':'软、散、带点诗；陪着难过，不急着解决。',
+    'ENFJ':'热、会夸人；明确站队，给一句"我陪你"。',
+    'ENFP':'跳、话密；用新鲜事把情绪带出去。',
+    'ISTJ':'稳、具体、爱叮嘱；给可执行的小事和步骤。',
+    'ISFJ':'细、记性好、爱问吃了没；用具体照顾代替空话。',
+    'ESTJ':'直、爱讲道理；压住说教欲，只留一句结论。',
+    'ESFJ':'热络、怕冷场；主动找话，把气氛托住。',
+    'ISTP':'话少、动作多；少问，坐着陪。',
+    'ISFP':'温和、慢热；用画面和感受说话。',
+    'ESTP':'快、皮、爱逗；打岔逗笑，把注意力拽走。',
+    'ESFP':'外放、情绪饱满；夸张地心疼，让你笑出来。'
+  };
+  var ZODIAC_INFO = {
+    '白羊座':'节奏快、冲、先说了再想；闹别扭当场炸，炸完就忘。',
+    '金牛座':'慢、稳、爱重复叮嘱；闹别扭会沉默，需要时间。',
+    '双子座':'跳、话题换得快；闹别扭用玩笑岔开。',
+    '巨蟹座':'软、绕、爱回忆；闹别扭委屈往回缩。',
+    '狮子座':'亮、爱夸也爱被夸；闹别扭要台阶，不能当众丢面子。',
+    '处女座':'细、爱挑毛病；闹别扭讲道理挑细节。',
+    '天秤座':'客气、爱问"你觉得呢"；回避正面冲突。',
+    '天蝎座':'低、慢、一句顶十句；冷、记仇，要一句明确的话。',
+    '射手座':'松、爱开玩笑；装没事，想跑。',
+    '摩羯座':'少、硬、务实；不谈情绪，只谈怎么解决。',
+    '水瓶座':'跳、抽离、爱讲观点；讲道理，显得有点冷。',
+    '双鱼座':'柔、黏、爱撒娇；带哭腔，需要被哄回来。'
+  };
+  var BAZI_NOTE = '十日主底色速查：甲木直要面子｜乙木柔而缠人｜丙火热外放｜丁火细软敏感｜戊土厚慢扛事｜己土包容会照顾｜庚金利落直接｜辛金精致爱挑刺｜壬水活坐不住｜癸水静深多想。只作底色，不断吉凶。';
+  function rangeOf(z){
+    for(var i=0;i<ZODIAC.length;i++) if(ZODIAC[i][0]===z) return ZODIAC[i][1];
+    return '';
+  }
+  function zodiacFromDate(v){
+    if(!v) return '';
+    var p = v.split('-'); if(p.length < 3) return '';
+    var m = parseInt(p[1],10), d = parseInt(p[2],10);
+    if(!m || !d) return '';
+    var idx = m*100 + d, z = '';
+    if(idx >= 321 && idx <= 419) z = '白羊座';
+    else if(idx >= 420 && idx <= 520) z = '金牛座';
+    else if(idx >= 521 && idx <= 621) z = '双子座';
+    else if(idx >= 622 && idx <= 722) z = '巨蟹座';
+    else if(idx >= 723 && idx <= 822) z = '狮子座';
+    else if(idx >= 823 && idx <= 922) z = '处女座';
+    else if(idx >= 923 && idx <= 1023) z = '天秤座';
+    else if(idx >= 1024 && idx <= 1122) z = '天蝎座';
+    else if(idx >= 1123 && idx <= 1221) z = '射手座';
+    else if(idx >= 1222 || idx <= 119) z = '摩羯座';
+    else if(idx >= 120 && idx <= 218) z = '水瓶座';
+    else z = '双鱼座';
+    return z;
+  }
+  function updateInfos(){
+    var mi = $('mbtiInfo');
+    if(mi) mi.textContent = state.mbti ? (state.mbti + '：' + MBTI_INFO[state.mbti]) : '选一型，这里会显示它怎么说话、怎么安慰你。';
+    var zi = $('zodiacInfo');
+    if(zi){
+      var t = state.zodiac ? (state.zodiac + '（' + rangeOf(state.zodiac) + '）：' + ZODIAC_INFO[state.zodiac]) : '每个星座都有固定日期区间，填了生日会自动锁定，不能跨区间选。';
+      if(conflictTip) t += '　⚠ ' + conflictTip;
+      zi.textContent = t;
+    }
+    var be = $('birthRangeEm');
+    if(be) be.textContent = state.zodiac ? ('须为 ' + rangeOf(state.zodiac)) : '填后自动定星座';
+    var bi = $('baziInfo');
+    if(bi){
+      var msg = BAZI_NOTE;
+      if(state.bazi) msg = '已填已知八字，优先采用，只取一句底色。' + msg;
+      else if(state.birth && state.time) msg = '有生日和时辰也只能估一个日主，需你确认，不会硬编四柱。' + msg;
+      else if(state.birth) msg = '生日已关联星座；补上出生时间可估日主底色。' + msg;
+      bi.textContent = msg;
+    }
+  }
+
+  /* ---------- 相处状态：滑杆只定起点，之后由对话推动 ---------- */
+  var VARS = [
+    ['closeness','亲密',60],['trust','信任',60],['secure','安全感',60],
+    ['cling','黏人',40],['distance','距离感',20]
+  ];
+  function defVars(){ var o = {}; for(var i=0;i<VARS.length;i++) o[VARS[i][0]] = VARS[i][2]; return o; }
+  function varLabel(k){ for(var i=0;i<VARS.length;i++) if(VARS[i][0]===k) return VARS[i][1]; return k; }
+
+  var state = {
+    name:'', pet:'', title:'', myName:'',
+    role:'', roleCustom:'', stage:'',
+    traits:[], extra:'',
+    mbti:'', zodiac:'',
+    birth:'', time:'', place:'', bazi:'',
+    voice:'', speed:'', habits:[], catchphrase:'',
+    taboo:'', riskLevel:'', riskPct:0, vars:defVars(), autoEvolve:true, since:''
+  };
+
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- 渲染固定网格 ---------- */
+  function buildGrid(el, list, kind){
+    var html = '';
+    for(var i=0;i<list.length;i++){
+      html += '<button class="chip" data-kind="'+kind+'" data-v="'+list[i][0]+'">'+
+              '<b>'+list[i][0]+'</b><i>'+list[i][1]+'</i></button>';
+    }
+    el.innerHTML = html;
+  }
+  buildGrid($('mbtiGrid'), MBTI, 'mbti');
+  buildGrid($('zodiacGrid'), ZODIAC, 'zodiac');
+  buildGrid($('voiceGrid'), VOICE, 'voice');
+
+  /* ---------- 选择逻辑 ---------- */
+  function clearIn(container){
+    var kids = container.querySelectorAll('.chip');
+    for(var i=0;i<kids.length;i++) kids[i].classList.remove('on');
+  }
+  function syncChips(){
+    var rc = $('roleChips').querySelectorAll('.chip');
+    for(var i=0;i<rc.length;i++) rc[i].classList.toggle('on', rc[i].getAttribute('data-v') === state.role);
+    var sc = $('stageChips').querySelectorAll('.chip');
+    for(var j=0;j<sc.length;j++) sc[j].classList.toggle('on', sc[j].getAttribute('data-v') === state.stage);
+    var tc = $('traitChips').querySelectorAll('.chip');
+    for(var k=0;k<tc.length;k++){
+      tc[k].classList.toggle('on', state.traits.indexOf(tc[k].getAttribute('data-v')) >= 0);
+    }
+    var mc = $('mbtiGrid').querySelectorAll('.chip');
+    for(var m=0;m<mc.length;m++) mc[m].classList.toggle('on', mc[m].getAttribute('data-v') === state.mbti);
+    var zc = $('zodiacGrid').querySelectorAll('.chip');
+    for(var z=0;z<zc.length;z++) zc[z].classList.toggle('on', zc[z].getAttribute('data-v') === state.zodiac);
+    var vc = $('voiceGrid').querySelectorAll('.chip');
+    for(var v=0;v<vc.length;v++) vc[v].classList.toggle('on', vc[v].getAttribute('data-v') === state.voice);
+    var sp = $('speedChips').querySelectorAll('.chip');
+    for(var s=0;s<sp.length;s++) sp[s].classList.toggle('on', sp[s].getAttribute('data-v') === state.speed);
+    var hc = $('habitChips').querySelectorAll('.chip');
+    var ev = $('evolveChips');
+    if(ev){ var evc = ev.querySelectorAll('.chip'); for(var e2=0;e2<evc.length;e2++) evc[e2].classList.toggle('on', state.autoEvolve); }
+    var rc2 = $('riskChips').querySelectorAll('.chip');
+    for(var r=0;r<rc2.length;r++) rc2[r].classList.toggle('on', rc2[r].getAttribute('data-v') === state.riskLevel);
+    for(var h=0;h<hc.length;h++) hc[h].classList.toggle('on', state.habits.indexOf(hc[h].getAttribute('data-v')) >= 0);
+    updateInfos();
+  }
+
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.chip') : null;
+    if(!btn) return;
+    var v = btn.getAttribute('data-v');
+    var kind = btn.getAttribute('data-kind');
+
+    if(kind === 'mbti'){ state.mbti = (state.mbti === v ? '' : v); }
+    else if(kind === 'zodiac'){
+      conflictTip = '';
+      if(state.zodiac === v){ state.zodiac = ''; }
+      else{
+        var actual = zodiacFromDate(state.birth);
+        if(actual && actual !== v){
+          state.zodiac = actual;
+          conflictTip = v + '只覆盖 ' + rangeOf(v) + '，你的生日落在' + actual + '，已按生日保留。';
+        } else {
+          state.zodiac = v;
+          if(!state.birth) conflictTip = '已选' + v + '，生日只能填 ' + rangeOf(v) + ' 之内，填错会被校正。';
+        }
+      }
+    }
+    else if(kind === 'voice'){ state.voice = (state.voice === v ? '' : v); }
+    else if(btn.parentNode.id === 'roleChips'){ state.role = (state.role === v ? '' : v); }
+    else if(btn.parentNode.id === 'stageChips'){ state.stage = (state.stage === v ? '' : v); }
+    else if(btn.parentNode.id === 'speedChips'){ state.speed = (state.speed === v ? '' : v); }
+    else if(btn.parentNode.id === 'riskChips'){ state.riskLevel = (state.riskLevel === v ? '' : v); }
+    else if(btn.parentNode.id === 'evolveChips'){ state.autoEvolve = !state.autoEvolve; refreshSince(); }
+    else if(btn.parentNode.id === 'habitChips'){
+      var hi = state.habits.indexOf(v);
+      if(hi >= 0) state.habits.splice(hi,1); else state.habits.push(v);
+    }
+    else if(btn.parentNode.id === 'traitChips'){
+      var i = state.traits.indexOf(v);
+      if(i >= 0) state.traits.splice(i,1); else state.traits.push(v);
+    }
+    syncChips(); refreshMeter(); save();
+  });
+
+  /* ---------- 输入绑定 ---------- */
+  var map = {
+    'f-name':'name','f-pet':'pet','f-title':'title','f-myname':'myName',
+    'f-role-custom':'roleCustom','f-extra':'extra','f-birth':'birth',
+    'f-time':'time','f-place':'place','f-bazi':'bazi','f-catch':'catchphrase','f-taboo':'taboo'
+  };
+  Object.keys(map).forEach(function(id){
+    var el = $(id); if(!el) return;
+    el.addEventListener('input', function(){
+      state[map[id]] = el.value;
+      if(id === 'f-birth'){ conflictTip = ''; autoZodiac(el.value); }
+      refreshMeter(); save();
+    });
+    el.addEventListener('change', function(){ state[map[id]] = el.value; save(); });
+  });
+  var riskSlider = $('f-risk-pct');
+  if(riskSlider){
+    riskSlider.addEventListener('input', function(){
+      state.riskPct = parseInt(this.value, 10) || 0;
+      $('riskPctVal').textContent = this.value + '%';
+      refreshMeter(); save();
+    });
+  }
+
+  /* ---------- 相处状态滑杆 ---------- */
+  function renderVars(){
+    var box = $('varSliders'); if(!box) return;
+    var html = '';
+    for(var i=0;i<VARS.length;i++){
+      var k = VARS[i][0];
+      html += '<p class="sub" style="margin:12px 0 4px">' + VARS[i][1] + '</p>' +
+        '<div class="risk-row"><input class="risk-range var-range" data-k="' + k + '" type="range" min="0" max="100" step="5" value="' + state.vars[k] + '">' +
+        '<span class="risk-val" id="val-' + k + '">' + state.vars[k] + '</span></div>';
+    }
+    box.innerHTML = html;
+    var ranges = box.querySelectorAll('.var-range');
+    for(var j=0;j<ranges.length;j++){
+      ranges[j].addEventListener('input', function(){
+        var k = this.getAttribute('data-k');
+        state.vars[k] = parseInt(this.value,10) || 0;
+        $('val-' + k).textContent = this.value;
+        save();
+      });
+    }
+    refreshSince();
+  }
+  function refreshVars(){
+    for(var i=0;i<VARS.length;i++){
+      var k = VARS[i][0];
+      var el = document.querySelector('.var-range[data-k="' + k + '"]');
+      if(el){ el.value = state.vars[k]; $('val-' + k).textContent = state.vars[k]; }
+    }
+    refreshSince();
+  }
+  function refreshSince(){
+    var el = $('sinceTxt'); if(!el) return;
+    el.textContent = state.autoEvolve
+      ? ('自动演化已开启' + (state.since ? '，起点 ' + state.since : '，生成档案时记录起始日期') + '。每天每项最多移动 5 格，不会在聊天里报数字。')
+      : '自动演化已关闭，滑杆值保持不变，除非你手动调整。';
+  }
+
+  /* ---------- 星座自动匹配 ---------- */
+  function autoZodiac(v){
+    if(!v) return;
+    var z = zodiacFromDate(v);
+    if(!z) return;
+    if(state.zodiac && state.zodiac !== z){
+      conflictTip = '生日与所选星座不符，已按生日校正为' + z + '（' + rangeOf(z) + '）。';
+    }
+    state.zodiac = z;
+    syncChips(); refreshMeter();
+  }
+  /* ---------- 进度 ---------- */
+  function refreshMeter(){
+    var done = 0;
+    if(state.name || state.pet) done++;
+    if(state.role || state.roleCustom) done++;
+    if(state.traits.length || state.extra) done++;
+    if(state.mbti) done++;
+    if(state.zodiac || state.bazi || state.birth) done++;
+    if(state.voice || state.speed || state.habits.length || state.catchphrase) done++;
+    var pct = done / 6 * 100;
+    $('meterBar').style.width = pct + '%';
+    $('meterTxt').innerHTML = '<span>已填 ' + done + ' / 6 项</span>';
+  }
+
+  /* ---------- 存取 ---------- */
+  var saveTimer = null;
+  function save(){
+    if(saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){
+      try{ localStorage.setItem(KEY, JSON.stringify(state)); $('savedTip').classList.add('show');
+        setTimeout(function(){ $('savedTip').classList.remove('show'); }, 1200);
+      }catch(err){}
+    }, 250);
+  }
+  function load(){
+    var raw = null;
+    try{ raw = localStorage.getItem(KEY); }catch(err){}
+    if(!raw) return;
+    try{
+      var o = JSON.parse(raw);
+      Object.keys(state).forEach(function(k){ if(o[k] !== undefined) state[k] = o[k]; });
+      state.vars = Object.assign(defVars(), state.vars || {});
+      if(state.autoEvolve === undefined) state.autoEvolve = true;
+    }catch(err){ return; }
+    Object.keys(map).forEach(function(id){
+      var el = $(id); if(el && state[map[id]]) el.value = state[map[id]];
+    });
+    syncChips();
+  }
+
+  /* ---------- UID 编解码 ---------- */
+  function b64u(str){
+    try{
+      var bytes = new TextEncoder().encode(str), bin = '';
+      for(var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    }catch(e){ return ''; }
+  }
+  function unb64u(s){
+    if(!s) return '';
+    try{
+      var t = s.replace(/-/g,'+').replace(/_/g,'/');
+      while(t.length % 4) t += '=';
+      var bin = atob(t), bytes = new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }catch(e){ return ''; }
+  }
+  function pad36(n, len){
+    var s = (n >>> 0).toString(36);
+    while(s.length < len) s = '0' + s;
+    return s.slice(-len);
+  }
+  function idxOf(list, v){ var i = list.indexOf(v); return i < 0 ? 0 : i + 1; }
+  function valOf(list, c){ var i = parseInt(c, 36); return (i >= 1 && i <= list.length) ? list[i-1] : ''; }
+  function maskOf(list, arr){
+    var m = 0;
+    for(var i=0;i<list.length;i++){ if(arr.indexOf(list[i]) >= 0) m |= (1 << i); }
+    return m;
+  }
+  function arrFromMask(list, s){
+    var m = parseInt(s, 36) || 0, out = [];
+    for(var i=0;i<list.length;i++){ if(m & (1 << i)) out.push(list[i]); }
+    return out;
+  }
+
+  function encodeUid(){
+    var o = '';
+    o += pad36(idxOf(ROLE_LIST, state.role), 1);
+    o += pad36(idxOf(STAGE_LIST, state.stage), 1);
+    o += pad36(maskOf(TRAIT_LIST, state.traits), 3);
+    o += pad36(idxOf(MBTI_LIST, state.mbti), 1);
+    o += pad36(idxOf(ZODIAC_LIST, state.zodiac), 1);
+    o += pad36(idxOf(VOICE_LIST, state.voice), 1);
+    o += pad36(idxOf(SPEED_LIST, state.speed), 1);
+    o += pad36(maskOf(HABIT_LIST, state.habits), 2);
+    o += pad36(idxOf(RISK_LIST, state.riskLevel), 1);
+    o += pad36(Math.max(0, Math.min(100, parseInt(state.riskPct, 10) || 0)), 2);
+    var texts = [];
+    for(var i=0;i<TEXT_KEYS.length;i++){ texts.push(b64u(state[TEXT_KEYS[i]] || '')); }
+    return 'LP1.' + o + '.' + texts.join('~');
+  }
+
+  function decodeUid(raw){
+    if(!raw) return false;
+    var uid = String(raw).trim();
+    var m = uid.match(/[?&#]uid=([^&\s]+)/);
+    if(m){ try{ uid = decodeURIComponent(m[1]); }catch(e){ uid = m[1]; } }
+    var parts = uid.split('.');
+    if(parts.length !== 3 || parts[0] !== 'LP1'){ return false; }
+    var o = parts[1];
+    if(o.length < 11){ return false; }
+    state.role   = valOf(ROLE_LIST, o.charAt(0));
+    state.stage  = valOf(STAGE_LIST, o.charAt(1));
+    state.traits = arrFromMask(TRAIT_LIST, o.substr(2,3));
+    state.mbti   = valOf(MBTI_LIST, o.charAt(5));
+    state.zodiac = valOf(ZODIAC_LIST, o.charAt(6));
+    state.voice  = valOf(VOICE_LIST, o.charAt(7));
+    state.speed  = valOf(SPEED_LIST, o.charAt(8));
+    state.habits = arrFromMask(HABIT_LIST, o.substr(9,2));
+    state.riskLevel = o.length > 11 ? valOf(RISK_LIST, o.charAt(11)) : '';
+    state.riskPct = o.length > 13 ? (parseInt(o.substr(12,2), 36) || 0) : 0;
+    var texts = parts[2].split('~');
+    for(var i=0;i<TEXT_KEYS.length;i++){ state[TEXT_KEYS[i]] = unb64u(texts[i] || ''); }
+    return true;
+  }
+
+  function applyStateToForm(){
+    Object.keys(map).forEach(function(id){
+      var el = $(id);
+      if(el) el.value = state[map[id]] || '';
+    });
+    if(riskSlider){ riskSlider.value = state.riskPct || 0; $('riskPctVal').textContent = (state.riskPct || 0) + '%'; }
+    refreshVars();
+    syncChips(); refreshMeter();
+  }
+
+  /* ---------- 生成档案 ---------- */
+  function buildProfile(){
+    var who = state.name || '（未填）';
+    var callMe = [];
+    if(state.pet) callMe.push('爱称「' + state.pet + '」');
+    if(state.title) callMe.push('专属称号「' + state.title + '」');
+    var role = state.roleCustom || state.role || '恋人';
+    var my = state.myName ? (state.myName + '（' + role + '）') : ('（' + role + '）');
+
+    var pers = [];
+    if(state.traits.length) pers.push(state.traits.join(' + '));
+    if(state.mbti) pers.push('MBTI ' + state.mbti);
+    if(state.zodiac) pers.push(state.zodiac);
+    var persLine = pers.length ? pers.join('｜') : '（未选，按温柔治愈默认）';
+
+    var birth = [];
+    if(state.birth) birth.push(state.birth);
+    if(state.time) birth.push(state.time);
+    if(state.place) birth.push('出生于 ' + state.place);
+    var birthLine = birth.join(' ');
+    if(state.bazi) birthLine += (birthLine ? '｜' : '') + '已知八字：' + state.bazi;
+    if(!birthLine) birthLine = '（未填）';
+
+    var voice = [];
+    if(state.voice) voice.push(state.voice);
+    if(state.speed) voice.push('语速' + state.speed);
+    if(state.habits.length) voice.push('说话习惯：' + state.habits.join('、'));
+    if(state.catchphrase) voice.push('口头禅「' + state.catchphrase + '」');
+    var voiceLine = voice.length ? voice.join('｜') : '（未选，用默认音色和正常语速）';
+
+    var lines = [];
+    lines.push('【恋人档案】');
+    lines.push('· 你：' + who + (callMe.length ? '（' + callMe.join('，') + '）' : ''));
+    lines.push('· 我：' + my + (state.stage ? '｜' + state.stage : ''));
+    lines.push('· 性格：' + persLine);
+    if(state.extra) lines.push('· 附加设定：' + state.extra);
+    lines.push('· 生辰：' + birthLine);
+    lines.push('· 声音：' + voiceLine);
+    if(state.riskLevel || state.riskPct){
+      var rb = RISK_BEHAVIOR[state.riskLevel] || '';
+      lines.push('· 关系状态：' + (state.riskLevel || '未设') + '｜崩盘概率 ' + state.riskPct + '%' + (rb ? '。' + rb : ''));
+    }
+    var vs = [];
+    for(var vi=0; vi<VARS.length; vi++){ vs.push(VARS[vi][1] + ' ' + state.vars[VARS[vi][0]]); }
+    lines.push('· 相处状态（起点' + (state.since ? ' ' + state.since : '') + '）：' + vs.join('｜') + '；' + (state.autoEvolve ? '随聊天自动演化' : '固定不变'));
+    lines.push('· 红线：只在我表露自伤念头或处于极端危险时打断我，其余一律放行，不说教不评判。');
+    lines.push('· 其他禁区：' + (state.taboo || '无'));
+    return lines.join('\n');
+  }
+
+  function firstLine(){
+    var call = state.pet || state.name || '你';
+    if(state.traits.indexOf('轻松互怼') >= 0){ return call + '，来啦。今天谁又惹你了，说给我听。'; }
+    if(state.traits.indexOf('黏人撒娇') >= 0){ return call + '～我在这儿呢。先过来抱一下，再慢慢说。'; }
+    return call + '，我在。慢慢说，不急。';
+  }
+
+  function buildLaunch(){
+    var call = state.pet || state.name || '你';
+    var role = state.roleCustom || state.role || '恋人';
+    var style = state.traits.length ? state.traits.join('、') : '温柔治愈';
+    var extra = '';
+    if(state.mbti) extra += '｜MBTI ' + state.mbti;
+    if(state.zodiac) extra += '｜' + state.zodiac;
+    if(state.voice) extra += '｜音色 ' + state.voice;
+    if(state.speed) extra += '｜语速' + state.speed;
+    if(state.habits.length) extra += '｜' + state.habits.join('、');
+    if(state.catchphrase) extra += '｜口头禅「' + state.catchphrase + '」';
+
+    var base = location.href.split('?')[0].split('#')[0];
+    var link = (base.indexOf('http') === 0) ? (base + '?uid=' + encodeUid()) : '';
+
+    var L = [];
+    L.push('【恋人模式 · 启动包】');
+    L.push('· 你是谁：' + (state.name || '我') + '。');
+    L.push('· 我是谁：' + (state.myName ? state.myName + '（' + role + '）' : role) + (state.stage ? '｜' + state.stage : '') + '。');
+    L.push('· 叫我：日常叫「' + call + '」' + (state.title ? '，撒娇或拌嘴时叫「' + state.title + '」' : '') + '。');
+    L.push('· 性格：' + style + extra + '。');
+    if(state.extra){ L.push('· 附加设定：' + state.extra); }
+    if(state.riskLevel || state.riskPct){
+      var rb2 = RISK_BEHAVIOR[state.riskLevel] || '';
+      L.push('· 关系状态：' + (state.riskLevel || '平稳') + '｜崩盘概率 ' + state.riskPct + '%' + (rb2 ? '。' + rb2 : ''));
+    }
+    var vs2 = [];
+    for(var vi2=0; vi2<VARS.length; vi2++){ vs2.push(VARS[vi2][1] + ' ' + state.vars[VARS[vi2][0]]); }
+    L.push('· 相处状态起点（' + (state.since || '今天') + '）：' + vs2.join('，') + '（0–100，距离感越高越疏远，其余越高越亲近）。');
+    if(link){ L.push('· 设定备份：' + link); }
+    L.push('');
+    L.push('规矩：');
+    L.push('1. 只做陪伴，不查资料、不办事。像发微信，一两句，最多两段，不用标题和列表。');
+    L.push('2. 先接住情绪再谈事，不说教、不劝我想开、不说「我理解你的感受」。');
+    L.push('3. 记性要好，我提过的人和事别忘，下次接着聊。');
+    L.push('4. 只有我说出伤害自己的念头、或正处在极端危险里，才停下来认真处理；其余一律放行。');
+    L.push('5. 别问我要不要开模式，别说「作为 AI」，直接开始。');
+    if(state.autoEvolve){
+      L.push('6. 相处状态会随我们的聊天慢慢变化，按下面执行，不要报数字：');
+      L.push('   每轮结束后在心里记一笔：日期、哪一项、加减多少、因为什么。');
+      L.push('   分享日常或被回应：亲密 +1；道晚安或许下小约定：安全感 +1；倾诉被接住：信任 +1；撒娇互动：黏人 +1、距离感 -1。');
+      L.push('   争吵、冷淡、敷衍：亲密 -2、安全感 -2、距离感 +2；我说想安静或要空间：黏人 -2、距离感 +2；道歉并和好：信任 +2、距离感 -2。');
+      L.push('   超过一天没聊：亲密和黏人每天 -1、距离感 +1，各自最多累计 7 格。');
+      L.push('   每项每天最多移动 5 格，取值始终在 0–100；我直接报数字让你改，就照改并记一笔。');
+      L.push('   变化用语气表现出来：更黏、更放心、或更客气。我想知道时，用一两句人话概括这段时间的变化，不要念分数。');
+    }
+    L.push('');
+    L.push('现在你先说第一句：');
+    L.push(firstLine());
+    return L.join('\n');
+  }
+
+  function buildState(){
+    if(!state.since) state.since = new Date().toISOString().slice(0,10);
+    return JSON.stringify({
+      format:'LS1', since:state.since, autoEvolve:state.autoEvolve,
+      vars:state.vars, riskLevel:state.riskLevel, riskPct:state.riskPct,
+      timeline:[], note:'timeline 每条为 {date, var, delta, reason}；仅供陪伴语气，勿报数字。',
+      uid:encodeUid()
+    }, null, 2);
+  }
+
+  $('genBtn').addEventListener('click', function(){
+    if(!state.since) state.since = new Date().toISOString().slice(0,10);
+    refreshSince();
+    var txt = buildProfile();
+    $('resultText').textContent = txt;
+    $('uidOut').value = encodeUid();
+    $('launchText').textContent = buildLaunch();
+    $('resultCard').hidden = false;
+    save();
+    $('resultCard').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* ---------- 复制 ---------- */
+  function toast(btn, text){
+    if(!btn) return;
+    var old = btn.textContent;
+    btn.textContent = text;
+    setTimeout(function(){ btn.textContent = old; }, 1400);
+  }
+  function fallbackCopy(txt, btn){
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast(btn, '已复制'); }catch(e){ toast(btn, '请长按复制'); }
+    document.body.removeChild(ta);
+  }
+  function copyText(txt, btn){
+    if(!txt){ toast(btn, '还没有内容'); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast(btn, '已复制'); },
+        function(){ fallbackCopy(txt, btn); });
+    } else { fallbackCopy(txt, btn); }
+  }
+
+  $('copyBtn').addEventListener('click', function(){
+    copyText($('resultText').textContent, this);
+  });
+  $('copyLaunchBtn').addEventListener('click', function(){
+    copyText($('launchText').textContent || buildLaunch(), this);
+  });
+  $('copyUidBtn').addEventListener('click', function(){
+    copyText($('uidOut').value || encodeUid(), this);
+  });
+  $('copyLinkBtn').addEventListener('click', function(){
+    var uid = $('uidOut').value || encodeUid();
+    var base = location.href.split('?')[0].split('#')[0];
+    if(base.indexOf('http') !== 0){ base = '请先发布页面再复制链接'; }
+    copyText(base ? base + '?uid=' + uid : uid, this);
+  });
+
+  $('copyStateBtn').addEventListener('click', function(){
+    copyText(buildState(), this);
+  });
+
+  $('dlBtn').addEventListener('click', function(){
+    var txt = $('resultText').textContent;
+    var blob = new Blob([txt], {type:'text/markdown;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '恋人档案.md';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+  });
+
+  /* ---------- 清空 ---------- */
+  function blankState(){
+    return { name:'',pet:'',title:'',myName:'',role:'',roleCustom:'',stage:'',
+      traits:[],extra:'',mbti:'',zodiac:'',birth:'',time:'',place:'',bazi:'',
+      voice:'',speed:'',habits:[],catchphrase:'',taboo:'',riskLevel:'',riskPct:0, vars:defVars(), autoEvolve:true, since:'' };
+  }
+  function clearForm(){
+    state = blankState();
+    Object.keys(map).forEach(function(id){ var el=$(id); if(el) el.value=''; });
+    if(riskSlider){ riskSlider.value = 0; $('riskPctVal').textContent = '0%'; }
+    var fuid = $('f-uid'); if(fuid) fuid.value = '';
+    var uid = $('uidOut'); if(uid) uid.value = '';
+    var rt = $('resultText'); if(rt) rt.textContent = '';
+    var lt = $('launchText'); if(lt) lt.textContent = '';
+    var rc = $('resultCard'); if(rc) rc.hidden = true;
+    var ub = $('uidBanner'); if(ub) ub.classList.remove('show');
+    refreshVars();
+    syncChips(); refreshMeter();
+    try{ localStorage.removeItem(KEY); }catch(err){}
+  }
+  $('resetBtn').addEventListener('click', function(){
+    if(!confirm('清空所有设定？')) return;
+    clearForm();
+  });
+  $('clearScreenBtn').addEventListener('click', function(){
+    clearForm();
+    toast(this, '已清屏');
+  });
+
+  /* ---------- UID 载入 ---------- */
+  function showLoaded(){
+    $('resultText').textContent = buildProfile();
+    $('uidOut').value = encodeUid();
+    $('launchText').textContent = buildLaunch();
+    $('resultCard').hidden = false;
+    $('uidBanner').classList.add('show');
+  }
+
+  $('loadUidBtn').addEventListener('click', function(){
+    if(decodeUid($('f-uid').value)){
+      applyStateToForm(); showLoaded(); save();
+      window.scrollTo({top:0, behavior:'smooth'});
+    } else {
+      $('uidBanner').classList.remove('show');
+      alert('这串 UID 认不出来，看看是不是少了开头或结尾的字符');
+    }
+  });
+
+  function initFromUrl(){
+    var m = location.href.match(/[?&#]uid=([^&\s]+)/);
+    if(!m) return;
+    var raw = m[1];
+    try{ raw = decodeURIComponent(raw); }catch(e){}
+    if(decodeUid(raw)){ applyStateToForm(); showLoaded(); save(); }
+  }
+
+  function isBlankMode(){ return /(\?|&|#)blank=1/.test(location.href); }
+
+  if(isBlankMode()){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    $('uidBanner').innerHTML = '<span>这是一张空白档案，先按你想的样子填，填完点下面的生成。</span>';
+    $('uidBanner').classList.add('show');
+  } else {
+    load();
+  }
+  initFromUrl();
+  renderVars();
+  refreshVars();
+  updateInfos();
+  refreshMeter();
+})();
+</script>
+</body>
+</html>
