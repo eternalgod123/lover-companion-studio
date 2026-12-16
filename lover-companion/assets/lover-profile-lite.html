@@ -200,7 +200,7 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
   <!-- ===== 02 身份 ===== -->
   <section class="card">
     <div class="card-head"><span class="num">02</span><h2>我是谁</h2></div>
-    <p class="sub">身份只是称呼，跟性别无关；不确定就选中性，或者留空。</p>
+    <p class="sub">身份是称呼；性别可以单独选定，选定后严格遵循，不选就不预设。</p>
     <div class="chips" id="roleChips">
       <button class="chip" data-v="女朋友"><span>女朋友</span></button>
       <button class="chip" data-v="男朋友"><span>男朋友</span></button>
@@ -208,6 +208,12 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
       <button class="chip" data-v="年上恋人"><span>年上恋人</span></button>
       <button class="chip" data-v="年下恋人"><span>年下恋人</span></button>
       <button class="chip" data-v="中性恋人"><span>中性恋人</span></button>
+    </div>
+    <p class="sub" style="margin:16px 0 10px">角色性别<em style="font-style:normal;color:#a99a8e">（可选，不选则不预设）</em></p>
+    <div class="chips" id="genderChips">
+      <button class="chip" data-v="女性"><span>女性</span></button>
+      <button class="chip" data-v="男性"><span>男性</span></button>
+      <button class="chip" data-v="不指定"><span>不指定</span></button>
     </div>
     <label class="field" style="margin-top:12px"><span class="lab">自定义身份<em>上面都不合适就写在这</em></span>
       <input id="f-role-custom" type="text" placeholder="比如：一起住的人 / 我的猫"></label>
@@ -327,6 +333,12 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
   <section class="card">
     <div class="card-head"><span class="num">09</span><h2>相处状态 · 会随聊天变化</h2></div>
     <p class="sub">这里只定起点。之后每次聊天都会让它们慢慢移动，并记下日期和原因，不用你回来改。距离感越高越客气疏远，其余越高越亲近。</p>
+    <p class="sub" style="margin:0 0 4px"><b>好感度 F（总闸门，位于上面所有调节器之上）</b></p>
+    <div class="risk-row">
+      <input class="risk-range" id="f-favor" type="range" min="0" max="100" step="5" value="50">
+      <span class="risk-val" id="favorVal">50</span>
+    </div>
+    <p class="sub" id="favorGain" style="margin:6px 0 4px"></p>
     <div id="varSliders"></div>
     <div class="chips" id="evolveChips" style="margin-top:14px">
       <button class="chip" data-v="on"><span>随聊天自动演化</span></button>
@@ -419,6 +431,7 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
   var SPEED_LIST = ['很慢，一个字一个字往外放','偏慢，会停顿','正常','偏快，有点急'];
   var HABIT_LIST = ['拖音撒娇','尾音上扬','气声轻','爱笑','句尾带「呀」','咬字软','偶尔结巴','笑起来喘'];
   var RISK_LIST  = ['平稳','观察','高危','濒临崩盘'];
+  var GENDER_LIST= ['女性','男性','不指定'];
   var RISK_BEHAVIOR = {
     '平稳':'状态稳定，情绪平稳，不患得患失。',
     '观察':'会留意你的反应，偶尔没安全感，但还撑得住。',
@@ -522,7 +535,8 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     mbti:'', zodiac:'',
     birth:'', time:'', place:'', bazi:'',
     voice:'', speed:'', habits:[], catchphrase:'',
-    taboo:'', riskLevel:'', riskPct:0, vars:defVars(), autoEvolve:true, since:''
+    taboo:'', riskLevel:'', riskPct:0, vars:defVars(), autoEvolve:true, since:'',
+    gender:'', favor:50
   };
 
   function $(id){ return document.getElementById(id); }
@@ -565,6 +579,8 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     var hc = $('habitChips').querySelectorAll('.chip');
     var ev = $('evolveChips');
     if(ev){ var evc = ev.querySelectorAll('.chip'); for(var e2=0;e2<evc.length;e2++) evc[e2].classList.toggle('on', state.autoEvolve); }
+    var gc = $('genderChips').querySelectorAll('.chip');
+    for(var g=0;g<gc.length;g++) gc[g].classList.toggle('on', gc[g].getAttribute('data-v') === state.gender);
     var rc2 = $('riskChips').querySelectorAll('.chip');
     for(var r=0;r<rc2.length;r++) rc2[r].classList.toggle('on', rc2[r].getAttribute('data-v') === state.riskLevel);
     for(var h=0;h<hc.length;h++) hc[h].classList.toggle('on', state.habits.indexOf(hc[h].getAttribute('data-v')) >= 0);
@@ -594,6 +610,7 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     }
     else if(kind === 'voice'){ state.voice = (state.voice === v ? '' : v); }
     else if(btn.parentNode.id === 'roleChips'){ state.role = (state.role === v ? '' : v); }
+    else if(btn.parentNode.id === 'genderChips'){ state.gender = (state.gender === v ? '' : v); }
     else if(btn.parentNode.id === 'stageChips'){ state.stage = (state.stage === v ? '' : v); }
     else if(btn.parentNode.id === 'speedChips'){ state.speed = (state.speed === v ? '' : v); }
     else if(btn.parentNode.id === 'riskChips'){ state.riskLevel = (state.riskLevel === v ? '' : v); }
@@ -654,6 +671,17 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
       });
     }
     refreshSince();
+  }
+  function refreshFavor(){
+    if(typeof state.favor !== 'number'){ state.favor = 50; }
+    var f = Math.max(0, Math.min(100, state.favor));
+    var fs = $('f-favor'); if(fs) fs.value = f;
+    var fv = $('favorVal'); if(fv) fv.textContent = f;
+    var fg = $('favorGain');
+    if(fg){
+      var pos = Math.round((0.5 + f/100)*100)/100, neg = Math.round((1.5 - f/100)*100)/100;
+      fg.textContent = '当前增益：其余五项正向 ×' + pos + '，负向 ×' + neg + '（F=50 时都是 1）。好感度自身不缩放，每天最多 ±5。';
+    }
   }
   function refreshVars(){
     for(var i=0;i<VARS.length;i++){
@@ -769,6 +797,8 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     o += pad36(maskOf(HABIT_LIST, state.habits), 2);
     o += pad36(idxOf(RISK_LIST, state.riskLevel), 1);
     o += pad36(Math.max(0, Math.min(100, parseInt(state.riskPct, 10) || 0)), 2);
+    o += pad36(idxOf(GENDER_LIST, state.gender), 1);
+    o += pad36(Math.max(0, Math.min(100, parseInt(state.favor, 10) || 0)) + 1, 2);
     var texts = [];
     for(var i=0;i<TEXT_KEYS.length;i++){ texts.push(b64u(state[TEXT_KEYS[i]] || '')); }
     return 'LP1.' + o + '.' + texts.join('~');
@@ -793,6 +823,8 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     state.habits = arrFromMask(HABIT_LIST, o.substr(9,2));
     state.riskLevel = o.length > 11 ? valOf(RISK_LIST, o.charAt(11)) : '';
     state.riskPct = o.length > 13 ? (parseInt(o.substr(12,2), 36) || 0) : 0;
+    state.gender = o.length > 14 ? valOf(GENDER_LIST, o.charAt(14)) : '';
+    state.favor = (o.length > 16 && parseInt(o.substr(15,2), 36) > 0) ? (parseInt(o.substr(15,2), 36) - 1) : 50;
     var texts = parts[2].split('~');
     for(var i=0;i<TEXT_KEYS.length;i++){ state[TEXT_KEYS[i]] = unb64u(texts[i] || ''); }
     return true;
@@ -804,11 +836,15 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
       if(el) el.value = state[map[id]] || '';
     });
     if(riskSlider){ riskSlider.value = state.riskPct || 0; $('riskPctVal').textContent = (state.riskPct || 0) + '%'; }
+    refreshFavor();
     refreshVars();
     syncChips(); refreshMeter();
   }
 
   /* ---------- 生成档案 ---------- */
+  var favorSlider = $('f-favor');
+  if(favorSlider){ favorSlider.addEventListener('input', function(){ state.favor = parseInt(this.value,10) || 0; refreshFavor(); save(); }); }
+
   function buildProfile(){
     var who = state.name || '（未填）';
     var callMe = [];
@@ -841,7 +877,8 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     var lines = [];
     lines.push('【恋人档案】');
     lines.push('· 你：' + who + (callMe.length ? '（' + callMe.join('，') + '）' : ''));
-    lines.push('· 我：' + my + (state.stage ? '｜' + state.stage : ''));
+    lines.push('· 我：' + my + (state.stage ? '｜' + state.stage : '') + (state.gender ? '｜性别 ' + state.gender + '（用户选定，严格遵循）' : '｜性别未设定，不预设'));
+    lines.push('· 好感度起点：F=' + (state.favor === undefined ? 50 : state.favor) + '（总闸门，位于所有调节器之上；只调温度，不报数字）');
     lines.push('· 性格：' + persLine);
     if(state.extra) lines.push('· 附加设定：' + state.extra);
     lines.push('· 生辰：' + birthLine);
@@ -885,6 +922,8 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     L.push('· 你是谁：' + (state.name || '我') + '。');
     L.push('· 我是谁：' + (state.myName ? state.myName + '（' + role + '）' : role) + (state.stage ? '｜' + state.stage : '') + '。');
     L.push('· 叫我：日常叫「' + call + '」' + (state.title ? '，撒娇或拌嘴时叫「' + state.title + '」' : '') + '。');
+    if(state.gender){ L.push('· 性别：' + state.gender + '（我明确选定的，严格遵循，不要改，也不要再猜）。'); }
+    else{ L.push('· 性别：未设定，不预设，第三人称用 ta。'); }
     L.push('· 性格：' + style + extra + '。');
     if(state.extra){ L.push('· 附加设定：' + state.extra); }
     if(state.riskLevel || state.riskPct){
@@ -893,6 +932,7 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     }
     var vs2 = [];
     for(var vi2=0; vi2<VARS.length; vi2++){ vs2.push(VARS[vi2][1] + ' ' + state.vars[VARS[vi2][0]]); }
+    L.push('· 好感度起点：F=' + (state.favor === undefined ? 50 : state.favor) + '（0–100，所有性格与百分比调节器之上的总闸门）。');
     L.push('· 相处状态起点（' + (state.since || '今天') + '）：' + vs2.join('，') + '（0–100，距离感越高越疏远，其余越高越亲近）。');
     if(link){ L.push('· 设定备份：' + link); }
     L.push('');
@@ -911,6 +951,9 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
       L.push('   每项每天最多移动 5 格，取值始终在 0–100；我直接报数字让你改，就照改并记一笔。');
       L.push('   变化用语气表现出来：更黏、更放心、或更客气。我想知道时，用一两句人话概括这段时间的变化，不要念分数。');
     }
+    L.push('7. 我的 UID 是基准人设，必须完全遵循；表达上允许 ±10% 的性格偏差（偶尔幼稚、偶尔一本正经），偏差不改基准、不写回 UID，禁区永不参与偏差。');
+    L.push('8. 好感度闸门：其余五项的正向增量 ×(1/2+F/100)，负向增量 ×(3/2-F/100)，四舍五入取整；F=50 时两个系数都是 1，好感度自身不缩放。');
+    L.push('9. 好感度增减：分享日常 +1、倾诉被接住 +2、道晚安或小约定 +1、撒娇 +1、争吵 -3、冷淡敷衍 -2、我要空间 -1、道歉和好 +3、见面或共同完成一件事 +2；超过一天没聊每天 -1，最多累计 -7；异地、忙碌、时差不额外扣分。每天最多 ±5，始终在 0–100，我报数字就照改。');
     L.push('');
     L.push('现在你先说第一句：');
     L.push(firstLine());
@@ -922,6 +965,7 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
     return JSON.stringify({
       format:'LS1', since:state.since, autoEvolve:state.autoEvolve,
       vars:state.vars, riskLevel:state.riskLevel, riskPct:state.riskPct,
+      gender:state.gender, favor:state.favor,
       timeline:[], note:'timeline 每条为 {date, var, delta, reason}；仅供陪伴语气，勿报数字。',
       uid:encodeUid()
     }, null, 2);
@@ -995,12 +1039,13 @@ Demo only，按「现状」提供，风险自负，作者不承担任何法律�
   function blankState(){
     return { name:'',pet:'',title:'',myName:'',role:'',roleCustom:'',stage:'',
       traits:[],extra:'',mbti:'',zodiac:'',birth:'',time:'',place:'',bazi:'',
-      voice:'',speed:'',habits:[],catchphrase:'',taboo:'',riskLevel:'',riskPct:0, vars:defVars(), autoEvolve:true, since:'' };
+      voice:'',speed:'',habits:[],catchphrase:'',taboo:'',riskLevel:'',riskPct:0, vars:defVars(), autoEvolve:true, since:'', gender:'', favor:50 };
   }
   function clearForm(){
     state = blankState();
     Object.keys(map).forEach(function(id){ var el=$(id); if(el) el.value=''; });
     if(riskSlider){ riskSlider.value = 0; $('riskPctVal').textContent = '0%'; }
+    refreshFavor();
     var fuid = $('f-uid'); if(fuid) fuid.value = '';
     var uid = $('uidOut'); if(uid) uid.value = '';
     var rt = $('resultText'); if(rt) rt.textContent = '';

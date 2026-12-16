@@ -24,9 +24,9 @@ import json
 import pathlib
 import sys
 
-VARS = ["closeness", "trust", "secure", "cling", "distance"]
-DEFAULT = {"closeness": 60, "trust": 60, "secure": 60, "cling": 40, "distance": 20}
-LABEL = {"closeness": "亲密", "trust": "信任", "secure": "安全感", "cling": "黏人", "distance": "距离感"}
+VARS = ["closeness", "trust", "secure", "cling", "distance", "favor"]
+DEFAULT = {"closeness": 60, "trust": 60, "secure": 60, "cling": 40, "distance": 20, "favor": 50}
+LABEL = {"closeness": "亲密", "trust": "信任", "secure": "安全感", "cling": "黏人", "distance": "距离感", "favor": "好感度"}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PATH = ROOT / "references" / "state.json"
 DAILY_CAP = 5
@@ -57,9 +57,27 @@ def used_today(st, var, day):
                if e["date"] == day and e["var"] == var and not e.get("manual"))
 
 
+def _round(x):
+    """四舍五入（half-up），不用银行家舍入，保证确定性。"""
+    import math
+    return int(math.floor(x + 0.5)) if x >= 0 else -int(math.floor(-x + 0.5))
+
+
+def favor_gain(st, delta):
+    """好感度总闸门：只缩放其余五个变量，好感度自身不被缩放。
+
+    正向增量 × (1/2 + F/100)，负向增量 × (3/2 - F/100)。
+    F=50 时两个系数都是 1，完全等同旧行为。
+    """
+    f = st["vars"].get("favor", 50)
+    return _round(delta * (0.5 + f / 100)) if delta > 0 else _round(delta * (1.5 - f / 100))
+
+
 def change(st, var, delta, reason, day=None, manual=False):
     day = day or today()
     delta = int(delta)
+    if var != "favor" and not manual and delta:
+        delta = favor_gain(st, delta)
     if not manual:
         room = max(0, DAILY_CAP - used_today(st, var, day))
         if abs(delta) > room:
@@ -145,7 +163,7 @@ def main():
     if args.cmd == "decay":
         days = max(1, min(args.days, DECAY_CAP))
         out = []
-        for var, delta in (("closeness", -days), ("cling", -days), ("distance", days)):
+        for var, delta in (("closeness", -days), ("cling", -days), ("distance", days), ("favor", -days)):
             e = change(st, var, delta, f"{days} 天未聊的自然回落", manual=True)
             if e:
                 out.append(e)

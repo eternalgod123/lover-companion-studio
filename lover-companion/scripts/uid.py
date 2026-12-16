@@ -11,7 +11,9 @@
     python3 uid.py encode '{"name":"小林","pet":"宝"}'
 
 只依赖标准库。解不出来时返回非零退出码，不要硬猜。
-性别不参与编码：角色一项只存称呼，不存性别。
+选项码共 17 位：前 14 位为旧格式，第 15 位是角色性别，第 16-17 位是好感度初值。
+性别由用户显式选定才写入，未选为 0，不做任何推断。
+好感度存 F+1（两位 36 进制），0 表示未设定，解码后为 None。
 """
 
 import base64
@@ -31,6 +33,7 @@ VOICE = ["甜软", "元气", "温柔低语", "清冷", "带笑", "奶气",
 SPEED = ["很慢，一个字一个字往外放", "偏慢，会停顿", "正常", "偏快，有点急"]
 HABITS = ["拖音撒娇", "尾音上扬", "气声轻", "爱笑", "句尾带「呀」", "咬字软", "偶尔结巴", "笑起来喘"]
 RISK = ["平稳", "观察", "高危", "濒临崩盘"]
+GENDER = ["女性", "男性", "不指定"]
 TEXT_KEYS = ["name", "pet", "title", "myName", "roleCustom", "extra",
              "catchphrase", "birth", "time", "place", "bazi", "taboo"]
 
@@ -86,6 +89,8 @@ def decode(raw):
         "habits": _mask(HABITS, o[9:11]),
         "riskLevel": _pick(RISK, o[11]) if len(o) > 11 else "",
         "riskPct": int(o[12:14], 36) if len(o) > 13 else 0,
+        "gender": _pick(GENDER, o[14]) if len(o) > 14 else "",
+        "favor": (int(o[15:17], 36) - 1) if len(o) > 16 and int(o[15:17], 36) > 0 else None,
     }
     texts = parts[2].split("~")
     for i, k in enumerate(TEXT_KEYS):
@@ -136,6 +141,9 @@ def encode(data):
         pct = 0
     o += _pad(ix(RISK, data.get("riskLevel", "")), 1)
     o += _pad(max(0, min(100, pct)), 2)
+    o += _pad(ix(GENDER, data.get("gender", "")), 1)
+    favor = data.get("favor")
+    o += _pad(0 if favor is None else max(0, min(100, int(favor))) + 1, 2)
     texts = [_b64e(str(data.get(k, "") or "")) for k in TEXT_KEYS]
     return "LP1." + o + "." + "~".join(texts)
 

@@ -75,6 +75,12 @@ footer{text-align:center;font-size:11.5px;color:var(--ink3);padding:14px 0 0;lin
     <label class="field"><span class="lab">爱称</span><input id="f-pet" type="text" placeholder="宝 / 小朋友"></label>
   </div>
   <label class="field"><span class="lab">专属称号</span><input id="f-title" type="text" placeholder="撒娇或拌嘴时用"></label>
+  <p class="sub" style="margin-top:12px">角色性别（可选，不选则不预设；不从名字或故事推断）</p>
+  <div class="chips" id="genderChips">
+    <button class="chip" data-v="女性" type="button"><span>女性</span></button>
+    <button class="chip" data-v="男性" type="button"><span>男性</span></button>
+    <button class="chip" data-v="不指定" type="button"><span>不指定</span></button>
+  </div>
 </section>
 
 <!-- 02 故事线 -->
@@ -111,6 +117,10 @@ footer{text-align:center;font-size:11.5px;color:var(--ink3);padding:14px 0 0;lin
     <div class="kv"><span>声音建议</span><b id="r-voice">—</b></div>
     <div class="kv"><span>相处状态起点</span><b id="r-vars">—</b></div>
     <div class="kv"><span>关系状态档位</span><b id="r-risk">—</b></div>
+    <div class="kv"><span>好感度起点 F</span><b id="r-favor">—</b></div>
+    <p class="sub" style="margin:10px 0 4px">好感度是总闸门：可拖动改初值，之后聊天自动加减</p>
+    <input id="f-favor" type="range" min="0" max="100" step="5" value="50" style="width:100%">
+    <p class="sub" id="favorGain" style="margin:6px 0 0"></p>
     <div class="why" id="r-why"></div>
     <div style="margin-top:12px">
       <button class="btn" id="btn-card">生成角色卡与开聊包</button>
@@ -186,7 +196,9 @@ var DAYMASTER={
   '壬水':['活','爱玩','坐不住','旅行','变化'],
   '癸水':['静','多想','内向','敏感','沉默']
 };
-var state={myName:'',role:'',name:'',pet:'',title:'',story:'',tone:'日常',stage:'热恋',axis:{ei:0,sn:0,tf:0,jp:0}};
+var state={myName:'',role:'',name:'',pet:'',title:'',story:'',tone:'日常',stage:'热恋',axis:{ei:0,sn:0,tf:0,jp:0},gender:''};
+var TONE_FAVOR={'甜':70,'虐':35,'治愈':60,'拉扯':45,'久别重逢':50,'日常':55};
+var STAGE_FAVOR={'刚在一起':0,'热恋':5,'老夫老妻':10,'异地':-5,'和好期':-5};
 var result=null;
 var LS='lc_reverse_v1';
 function $(id){return document.getElementById(id)}
@@ -282,8 +294,10 @@ function reverse(){
   if(secure<30||dist>=60)risk='高危';else if(secure<45||dist>=40)risk='观察';
   var riskPct=Math.max(0,Math.min(100,Math.round((100-secure)*0.4+dist*0.3)));
   why.push('生日：在'+zodiac+'区间 '+rg[0]+'.'+rg[1]+'–'+rg[2]+'.'+rg[3]+' 内，用故事文本散列确定到某一天，可复现。');
+  var favor=Math.max(0,Math.min(100,(TONE_FAVOR[state.tone]||55)+(STAGE_FAVOR[state.stage]||0)));
+  why.push('好感度起点：基调 '+state.tone+' 给 '+(TONE_FAVOR[state.tone]||55)+'，阶段 '+state.stage+' 修正 '+(STAGE_FAVOR[state.stage]||0)+'，得 '+favor+'；之后由对话事件与时间推动。');
   why.push('八字日主：只取底色用词映射，不是万年历换算，也不用于断命。');
-  return{mbti:mbti,traits:traits,zodiac:zodiac,birth:birth,daymaster:daymaster,voice:voice,speed:speed,habits:habits,vars:vars,risk:risk,riskPct:riskPct,why:why,scores:scores};
+  return{favor:favor,mbti:mbti,traits:traits,zodiac:zodiac,birth:birth,daymaster:daymaster,voice:voice,speed:speed,habits:habits,vars:vars,risk:risk,riskPct:riskPct,why:why,scores:scores};
 }
 
 /* ---------- UID 与导出 ---------- */
@@ -294,7 +308,7 @@ function maskOf(l,arr){var m=0;(arr||[]).forEach(function(v){var i=l.indexOf(v);
 function buildUID(){
   if(!result)return'';
   var role=ROLE.indexOf(state.role)>=0?state.role:'伴侣';
-  var o=pad36(idxOf(ROLE,role),1)+pad36(idxOf(STAGE,state.stage),1)+pad36(maskOf(TRAITS,result.traits),3)+pad36(idxOf(MBTI,result.mbti),1)+pad36(idxOf(ZODIAC,result.zodiac),1)+pad36(idxOf(VOICE,result.voice),1)+pad36(idxOf(SPEED,result.speed),1)+pad36(maskOf(HABITS,result.habits),2)+pad36(idxOf(RISK,result.risk),1)+pad36(result.riskPct,2);
+  var o=pad36(idxOf(ROLE,role),1)+pad36(idxOf(STAGE,state.stage),1)+pad36(maskOf(TRAITS,result.traits),3)+pad36(idxOf(MBTI,result.mbti),1)+pad36(idxOf(ZODIAC,result.zodiac),1)+pad36(idxOf(VOICE,result.voice),1)+pad36(idxOf(SPEED,result.speed),1)+pad36(maskOf(HABITS,result.habits),2)+pad36(idxOf(RISK,result.risk),1)+pad36(result.riskPct,2)+pad36(idxOf(['女性','男性','不指定'],state.gender),1)+pad36((result.favor==null?50:result.favor)+1,2);
   var texts=[state.name,state.pet,state.title,state.myName,(ROLE.indexOf(state.role)>=0?'':state.role),'',state.catchphrase||'',result.birth,'','',('角色设定底色·'+result.daymaster),''];
   return'LP1.'+o+'.'+texts.map(b64e).join('~');
 }
@@ -311,6 +325,8 @@ function cardText(){
   L.push('· 声音：'+r.voice+'，'+r.speed+'；习惯 '+(r.habits.join('、')||'无'));
   L.push('· 相处状态起点：亲密 '+r.vars[0]+'，信任 '+r.vars[1]+'，安全感 '+r.vars[2]+'，黏人 '+r.vars[3]+'，距离感 '+r.vars[4]);
   L.push('· 关系状态：'+r.risk+'（起点风险 '+r.riskPct+'%，只调语气，不当台词）');
+  L.push('· 性别：'+(state.gender||'未设定，不预设'));
+  L.push('· 好感度起点：F='+r.favor+'（总闸门，位于所有调节器之上）');
   L.push('· UID：'+buildUID());
   L.push('· 故事原文：'+(state.story||'（未填）'));
   return L.join('\n');
@@ -325,6 +341,9 @@ function packText(){
   '背景故事（这是我们共同的过去，自然地带入，别当简历背）：'+(state.story||'无'),
   '声音：'+r.voice+'，'+r.speed+'；'+(r.habits.join('、')||'无特殊习惯')+'。',
   '相处状态起点：亲密 '+r.vars[0]+'，信任 '+r.vars[1]+'，安全感 '+r.vars[2]+'，黏人 '+r.vars[3]+'，距离感 '+r.vars[4]+'；当前档位 '+r.risk+'。',
+  '性别：'+(state.gender?state.gender+'（用户明确选定，严格遵循）':'未设定，不预设，第三人称用 ta')+'。',
+  '好感度起点 F='+r.favor+'：其余五项正向增量 ×(1/2+F/100)、负向 ×(3/2-F/100)，四舍五入；好感度自身不缩放，按事件增减（被接住 +2、争吵 -3、和好 +3、要空间 -1、见面 +2），超过一天没聊每天 -1 最多 -7，异地忙碌不额外扣分，每天最多 ±5。',
+  'UID 是基准人设必须完全遵循；表达允许 ±10% 性格偏差，不改基准，禁区永不参与偏差。',
   '之后按陪伴版规则随聊天演化：每轮记一笔日期、变量、变化、原因；每项每天最多 5 格；不报分数，只用语气表现。',
   '红线只有自伤与极端危险，其余一律放行。现在用一句短句跟我打招呼。'].join('\n');
 }
@@ -332,6 +351,19 @@ function copy(t,msg){
   function done(){ $('out').textContent=msg+'\n\n'+t }
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done()},function(){done()})}else{done()}
 }
+function refreshFavor(){
+  var f=parseInt($('f-favor').value,10)||0;
+  if(result)result.favor=f;
+  $('r-favor').textContent='F='+f;
+  var pos=Math.round((0.5+f/100)*100)/100,neg=Math.round((1.5-f/100)*100)/100;
+  $('favorGain').textContent='其余五项正向 ×'+pos+'，负向 ×'+neg+'（F=50 时都是 1）；好感度自身不缩放。';
+  if($('btn-forward').href)$('btn-forward').href='https://wcna7pvynpsa.doubao.link/app/app_17m3ad5p9sr?uid='+buildUID();
+}
+$('f-favor').addEventListener('input',refreshFavor);
+document.querySelectorAll('#genderChips .chip').forEach(function(b){
+  b.onclick=function(){var v=b.getAttribute('data-v');state.gender=(state.gender===v?'':v);
+    document.querySelectorAll('#genderChips .chip').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')===state.gender)});save();if(result)$('btn-forward').href='https://wcna7pvynpsa.doubao.link/app/app_17m3ad5p9sr?uid='+buildUID();};
+});
 $('btn-run').onclick=function(){
   result=reverse();
   $('r-mbti').textContent=result.mbti;
@@ -342,6 +374,8 @@ $('btn-run').onclick=function(){
   $('r-voice').textContent=result.voice+' / '+result.speed;
   $('r-vars').textContent='亲密 '+result.vars[0]+' · 信任 '+result.vars[1]+' · 安全感 '+result.vars[2]+' · 黏人 '+result.vars[3]+' · 距离 '+result.vars[4];
   $('r-risk').textContent=result.risk+'（'+result.riskPct+'%）';
+  $('r-favor').textContent='F='+result.favor;
+  $('f-favor').value=result.favor;refreshFavor();
   $('r-why').textContent='反推依据：\n'+result.why.join('\n');
   $('out').textContent='点「生成角色卡与开聊包」查看完整文本。';
   $('result').style.display='block';
