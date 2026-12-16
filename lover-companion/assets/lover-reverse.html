@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<!--
+Copyright (c) 2026 eternalgod123. All rights reserved.
+NON-COMMERCIAL · 仅供学习、交流、参考与娱乐，禁止任何商业使用。
+Demo only，按「现状」提供，风险自负，作者不承担任何法律责任。详见 LICENSE / DISCLAIMER.md。
+本页是角色设定生成器：把故事翻成设定，纯娱乐，不是心理测评，也不是真实命理推算。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>恋人角色 · 故事反推台</title>
+<link rel="icon" type="image/png" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GdqSblUQNodDBExGAIjcWUosneg">
+<style>
+:root{--bg:#f7f1ea;--card:#fffdfa;--ink:#3b322c;--ink2:#7b6d63;--ink3:#a99a8e;--line:#ecdfd3;--acc:#c2665a;--accs:#f6e3dd;--gold:#c9a06a;--shadow:0 12px 30px -18px rgba(88,60,44,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(900px 480px at 12% -8%,#fbe8e0 0%,rgba(251,232,224,0) 62%),var(--bg);color:var(--ink);font:15px/1.7 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;padding-bottom:50px}
+.wrap{max-width:720px;margin:0 auto;padding:26px 16px 0}
+.hero{text-align:center;padding:6px 0 14px}
+.hero img.b{width:64px;height:64px;border-radius:50%;box-shadow:0 8px 18px rgba(150,110,80,.16)}
+h1{font-size:26px;margin:12px 0 6px;letter-spacing:.02em}
+.lede{margin:0;color:var(--ink2);font-size:13.5px}
+.hero img.trio{width:100%;border-radius:16px;margin-top:14px;box-shadow:0 12px 28px rgba(150,110,80,.12)}
+.notice{margin:14px 0;padding:12px 14px;background:var(--accs);border-radius:12px;font-size:12.5px;color:#8a5348;line-height:1.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.num{font-size:11px;color:var(--acc);border:1px solid var(--accs);background:#fdf4f1;padding:2px 7px;border-radius:6px}
+h2{font-size:17px;margin:0;font-weight:600}
+.sub{margin:6px 0 12px;font-size:12.5px;color:var(--ink3);line-height:1.7}
+.field{display:block;margin-bottom:12px}
+.lab{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:6px}
+.lab em{font-style:normal;color:var(--ink3);font-size:11.5px;margin-left:6px}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);background:#fffefc;color:var(--ink);border-radius:12px;padding:11px 13px;font-size:14.5px;font-family:inherit;outline:none}
+textarea{min-height:150px;resize:vertical;line-height:1.8}
+input:focus,textarea:focus{border-color:#dcae9f;box-shadow:0 0 0 3px #faeee9}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fffefc;color:var(--ink2);border-radius:99px;padding:7px 13px;font-size:13px;font-family:inherit;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.slider{margin-top:10px}
+.slider .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2)}
+.slider .val{color:var(--acc);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;background:linear-gradient(135deg,#cd7064,#b8564c);color:#fff;margin:6px 8px 0 0;font-family:inherit}
+.btn.ghost{background:#fffefc;border:1px solid var(--line);color:var(--ink2)}
+.btn.go{background:var(--accs);color:var(--acc);text-decoration:none;display:inline-block}
+pre{white-space:pre-wrap;word-break:break-word;background:#fbf6f0;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:12.5px;line-height:1.85;max-height:360px;overflow:auto;font-family:inherit}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv b{color:var(--acc);text-align:right;font-weight:600}
+.why{font-size:12px;color:var(--ink2);background:#fff9f2;border:1px dashed #e6cbb8;border-radius:12px;padding:10px 12px;margin-top:10px;line-height:1.9}
+footer{text-align:center;font-size:11.5px;color:var(--ink3);padding:14px 0 0;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img class="b" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GdqSblUQNodDBExGAIjcWUosneg" alt="徽章">
+  <h1>故事反推台 · 先有故事，再有设定</h1>
+  <p class="lede">写下你心目中那个人的故事，反推出性格、MBTI、星座、生日、八字底色与相处状态。<br>生成后可一键回到陪伴版，继续正向聊天演化。</p>
+  <img class="trio" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VePGbequYoYUPKx0wsHcvRsLn0g" alt="吉祥物">
+</header>
+
+<div class="notice">这是角色设定生成器：同一篇故事永远得到同一份设定，规则全部公开在下方"反推依据"里。它是娱乐向的文字映射，不是心理测评，也不是真实命理推算；反向只负责生成画像，正向推演算法完全不变。</div>
+
+<!-- 01 名字与称呼 -->
+<section class="card">
+  <div class="card-head"><span class="num">01</span><h2>名字与称呼（可选）</h2></div>
+  <p class="sub">填了就保留进档案；不填也可以，反推只动设定，不动你的名字。</p>
+  <div class="row2">
+    <label class="field"><span class="lab">角色名字</span><input id="f-myname" type="text" placeholder="比如：阿屿"></label>
+    <label class="field"><span class="lab">角色身份</span><input id="f-role" type="text" placeholder="伴侣 / 年下恋人 / 同桌"></label>
+    <label class="field"><span class="lab">你的名字</span><input id="f-name" type="text" placeholder="怎么称呼你"></label>
+    <label class="field"><span class="lab">爱称</span><input id="f-pet" type="text" placeholder="宝 / 小朋友"></label>
+  </div>
+  <label class="field"><span class="lab">专属称号</span><input id="f-title" type="text" placeholder="撒娇或拌嘴时用"></label>
+</section>
+
+<!-- 02 故事线 -->
+<section class="card">
+  <div class="card-head"><span class="num">02</span><h2>写下ta的故事线</h2></div>
+  <p class="sub">怎么认识、ta的脾气、一起经历过的事、名场面、现在你俩的状态。写得越具体，反推越像。</p>
+  <textarea id="f-story" placeholder="比如：我们是在livehouse认识的，他话不多，但每次我加班他都会算好时间在楼下等。吵架他先冷半天，然后拎着热奶茶回来，嘴上还不承认是特意买的……"></textarea>
+  <p class="sub" style="margin-top:10px">故事基调</p>
+  <div class="chips" id="toneChips"></div>
+  <p class="sub" style="margin-top:12px">关系阶段</p>
+  <div class="chips" id="stageChips"></div>
+</section>
+
+<!-- 03 可选微调 -->
+<section class="card">
+  <div class="card-head"><span class="num">03</span><h2>可选微调（不动就由故事决定）</h2></div>
+  <p class="sub">滑杆在中间就是不干预；往哪边拉，反推就往哪边倾斜。</p>
+  <div id="axisBox"></div>
+</section>
+
+<!-- 04 结果 -->
+<section class="card">
+  <div class="card-head"><span class="num">04</span><h2>反推结果</h2></div>
+  <div style="margin:6px 0 12px">
+    <button class="btn" id="btn-run">开始反推</button>
+    <button class="btn ghost" id="btn-clear">一键清屏</button>
+  </div>
+  <div id="result" style="display:none">
+    <div class="kv"><span>MBTI</span><b id="r-mbti">—</b></div>
+    <div class="kv"><span>性格（前三）</span><b id="r-traits">—</b></div>
+    <div class="kv"><span>星座</span><b id="r-zodiac">—</b></div>
+    <div class="kv"><span>设定生日</span><b id="r-birth">—</b></div>
+    <div class="kv"><span>八字日主底色</span><b id="r-bazi">—</b></div>
+    <div class="kv"><span>声音建议</span><b id="r-voice">—</b></div>
+    <div class="kv"><span>相处状态起点</span><b id="r-vars">—</b></div>
+    <div class="kv"><span>关系状态档位</span><b id="r-risk">—</b></div>
+    <div class="why" id="r-why"></div>
+    <div style="margin-top:12px">
+      <button class="btn" id="btn-card">生成角色卡与开聊包</button>
+      <button class="btn ghost" id="btn-copycard">复制角色卡</button>
+      <button class="btn ghost" id="btn-uid">复制 UID（LP1）</button>
+      <button class="btn ghost" id="btn-pack">复制开聊包</button>
+      <a class="btn go" id="btn-forward" target="_blank" rel="noopener">带设定去陪伴版，继续正向演化</a>
+    </div>
+    <pre id="out" style="margin-top:12px"></pre>
+  </div>
+</section>
+
+<footer>非商业 Demo · 仅供交流、参考、娱乐与实验<br>反向生成的是虚构角色设定，不构成对任何真实人的判断</footer>
+</div>
+
+<script>
+var ROLE=['女朋友','男朋友','伴侣','年上恋人','年下恋人','中性恋人'];
+var STAGE=['刚在一起','热恋','老夫老妻','异地','和好期'];
+var TRAITS=['温柔治愈','黏人撒娇','轻松互怼','元气活泼','理性冷静','文艺敏感','清冷高冷','毒舌傲娇','稳重宠溺','安静倾听','戏多爱演','直球坦率'];
+var MBTI=['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP','ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'];
+var ZODIAC=['白羊座','金牛座','双子座','巨蟹座','狮子座','处女座','天秤座','天蝎座','射手座','摩羯座','水瓶座','双鱼座'];
+var RANGE={'白羊座':[3,21,4,19],'金牛座':[4,20,5,20],'双子座':[5,21,6,21],'巨蟹座':[6,22,7,22],'狮子座':[7,23,8,22],'处女座':[8,23,9,22],'天秤座':[9,23,10,23],'天蝎座':[10,24,11,22],'射手座':[11,23,12,21],'摩羯座':[12,22,1,19],'水瓶座':[1,20,2,18],'双鱼座':[2,19,3,20]};
+var VOICE=['甜软','元气','温柔低语','清冷','带笑','奶气','低沉','清亮','平缓','慵懒','轻软','中性气声'];
+var SPEED=['很慢，一个字一个字往外放','偏慢，会停顿','正常','偏快，有点急'];
+var HABITS=['拖音撒娇','尾音上扬','气声轻','爱笑','句尾带「呀」','咬字软','偶尔结巴','笑起来喘'];
+var RISK=['平稳','观察','高危','濒临崩盘'];
+var TONES=['甜','虐','治愈','拉扯','久别重逢','日常'];
+var TONE_VARS={'甜':[75,70,70,55,10],'虐':[55,45,35,45,45],'治愈':[65,75,75,40,15],'拉扯':[60,50,40,50,40],'久别重逢':[65,60,50,45,30],'日常':[60,60,60,40,20]};
+var AXES=[['ei','外向','内向'],['sn','实感','直觉'],['tf','理性','感性'],['jp','计划','随性']];
+var KW={
+  ei:[['外向','热闹','主动','社交','搭讪','开朗','灿烂','人多','派对','直球'],['安静','独处','内向','慢热','沉默','耳机','一个人','书店','收敛','话不多']],
+  sn:[['实际','细节','踏实','具体','日常','做饭','清单','手作','稳定','烟火气'],['浪漫','想象','诗','星空','梦','隐喻','远方','灵感','幻想','抽象']],
+  tf:[['理性','逻辑','分析','冷静','道理','效率','解决','数据','严谨','讲道理'],['温柔','心疼','委屈','感受','共情','陪伴','软','哄','体贴','善良','奶茶']],
+  jp:[['计划','秩序','准时','安排','清单','规律','承诺','坚持','算好'],['随性','临时','自由','拖延','说走就走','变化','洒脱','即兴','看心情']]
+};
+var TRAIT_KW={
+  '温柔治愈':['温柔','治愈','哄','热奶茶','陪','照顾','软'],
+  '黏人撒娇':['黏','撒娇','抱抱','离不开','委屈','要陪'],
+  '轻松互怼':['互怼','斗嘴','损','调侃','玩笑','嫌弃'],
+  '元气活泼':['元气','活泼','爱笑','闹','精力','跳'],
+  '理性冷静':['理性','冷静','逻辑','分析','道理','严谨'],
+  '文艺敏感':['文艺','敏感','诗','书','电影','歌','敏感'],
+  '清冷高冷':['清冷','高冷','话不多','沉默','冷','疏远'],
+  '毒舌傲娇':['傲娇','毒舌','嘴硬','不承认','哼','别扭'],
+  '稳重宠溺':['稳重','宠','成熟','可靠','兜底','安排'],
+  '安静倾听':['倾听','安静','听我说','不打断','陪着'],
+  '戏多爱演':['戏多','演','夸张','戏精','故意'],
+  '直球坦率':['直球','直接','坦白','直说','表白','不绕']
+};
+var ZODIAC_KW={
+  '白羊座':['冲','直接','竞争','急性子','火','冲动','赢'],
+  '金牛座':['稳','美食','固执','慢慢','踏实','存钱','吃'],
+  '双子座':['聊','机智','好奇','话题','变','聪明','段子'],
+  '巨蟹座':['家','照顾','回忆','壳','妈妈','怀旧','做饭'],
+  '狮子座':['骄傲','舞台','面子','光','主角','耀眼'],
+  '处女座':['细节','整洁','挑剔','完美','洁癖','规划'],
+  '天秤座':['平衡','犹豫','礼貌','和气','纠结','好看'],
+  '天蝎座':['占有','深情','记仇','神秘','执念','吃醋'],
+  '射手座':['旅行','自由','远方','玩笑','跑','冒险'],
+  '摩羯座':['事业','责任','规划','沉默','工作','扛'],
+  '水瓶座':['独特','理性','叛逆','观点','怪','独立'],
+  '双鱼座':['梦','哭','浪漫','心软','幻想','泪']
+};
+var DAYMASTER={
+  '甲木':['担当','面子','直','扛','负责'],
+  '乙木':['缠','柔','韧','依赖','藤蔓'],
+  '丙火':['热','外放','灿烂','耀眼','活泼'],
+  '丁火':['细','敏感','温柔','软','敏感'],
+  '戊土':['厚','稳','扛事','踏实','可靠'],
+  '己土':['包容','照顾','体贴','做饭','迁就'],
+  '庚金':['利落','直接','硬','果断','直球'],
+  '辛金':['精致','挑剔','讲究','完美','好看'],
+  '壬水':['活','爱玩','坐不住','旅行','变化'],
+  '癸水':['静','多想','内向','敏感','沉默']
+};
+var state={myName:'',role:'',name:'',pet:'',title:'',story:'',tone:'日常',stage:'热恋',axis:{ei:0,sn:0,tf:0,jp:0}};
+var result=null;
+var LS='lc_reverse_v1';
+function $(id){return document.getElementById(id)}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(LS)||'null');if(o){state=Object.assign(state,o);state.axis=Object.assign({ei:0,sn:0,tf:0,jp:0},o.axis||{})}}catch(e){}}
+function chips(id,list,key){var el=$(id);list.forEach(function(v){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=v;b.onclick=function(){state[key]=state[key]===v?'':v;save();sync()};el.appendChild(b)})}
+function sync(){
+  ['f-myname','f-role','f-name','f-pet','f-title','f-story'].forEach(function(id){var k=id.replace('f-','');var key=k==='myname'?'myName':k;$(id).value=state[key]||''});
+  ['toneChips','stageChips'].forEach(function(id){var key=id==='toneChips'?'tone':'stage';$(id).querySelectorAll('.chip').forEach(function(b){b.classList.toggle('on',b.textContent===state[key])})});
+  AXES.forEach(function(a){var k=a[0];var el=$('rg-'+k);if(el)el.value=state.axis[k];var lb=$('vl-'+k);if(lb){var v=state.axis[k];lb.textContent=v===0?'由故事决定':(v<0?a[1]+' '+(-v):a[2]+' '+v)}});
+}
+function buildAxes(){
+  var box=$('axisBox');
+  AXES.forEach(function(a){
+    var k=a[0];
+    var d=document.createElement('div');d.className='slider';
+    d.innerHTML='<div class="row"><span>'+a[1]+' ↔ '+a[2]+'</span><span class="val" id="vl-'+k+'"></span></div>';
+    var r=document.createElement('input');r.type='range';r.min=-3;r.max=3;r.step=1;r.value=0;r.id='rg-'+k;
+    r.oninput=function(){state.axis[k]=+r.value;save();sync()};
+    d.appendChild(r);box.appendChild(d);
+  });
+}
+['myname','role','name','pet','title','story'].forEach(function(k){
+  var id='f-'+k;var key=k==='myname'?'myName':k;
+  $(id).addEventListener('input',function(){state[key]=$(id).value;save()});
+});
+chips('toneChips',TONES,'tone');chips('stageChips',STAGE,'stage');buildAxes();
+
+/* ---------- 确定性反推 ---------- */
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h}
+function countHits(text,words){var hits=[];var n=0;words.forEach(function(w){var c=text.split(w).length-1;if(c>0){n+=c;hits.push(w+'×'+c)}});return{n:n,hits:hits}}
+function reverse(){
+  var text=state.story||'';var why=[];var scores={};
+  AXES.forEach(function(a){
+    var k=a[0];var left=countHits(text,KW[k][0]);var right=countHits(text,KW[k][1]);
+    var manual=state.axis[k]||0;
+    var sc=(right.n-left.n)+manual*2;
+    scores[k]=sc;
+    why.push(a[1]+'↔'+a[2]+'：'+a[1]+'线索 '+(left.hits.join('、')||'无')+'；'+a[2]+'线索 '+(right.hits.join('、')||'无')+(manual?('；手动偏移 '+manual):'')+' → 偏向 '+(sc>0?a[2]:(sc<0?a[1]:'居中')));
+  });
+  var mbti=(scores.ei>0?'I':'E')+(scores.sn>0?'N':'S')+(scores.tf>0?'F':'T')+(scores.jp>0?'P':'J');
+  var traitScores={};
+  TRAITS.forEach(function(t){var r=countHits(text,TRAIT_KW[t]||[]);traitScores[t]=r.n;if(r.n)why.push('性格·'+t+'：'+r.hits.join('、'))});
+  if(scores.tf>0)traitScores['温柔治愈']=(traitScores['温柔治愈']||0)+1;
+  if(scores.tf<0)traitScores['理性冷静']=(traitScores['理性冷静']||0)+1;
+  if(scores.ei<0)traitScores['元气活泼']=(traitScores['元气活泼']||0)+1;
+  if(scores.ei>0)traitScores['安静倾听']=(traitScores['安静倾听']||0)+1;
+  if(state.tone==='虐'||state.tone==='拉扯')traitScores['毒舌傲娇']=(traitScores['毒舌傲娇']||0)+1;
+  if(state.tone==='甜')traitScores['黏人撒娇']=(traitScores['黏人撒娇']||0)+1;
+  if(state.tone==='治愈')traitScores['温柔治愈']=(traitScores['温柔治愈']||0)+1;
+  var traits=Object.keys(traitScores).filter(function(t){return traitScores[t]>0}).sort(function(a,b){return traitScores[b]-traitScores[a]});
+  if(!traits.length)traits=['温柔治愈'];
+  traits=traits.slice(0,3);
+  var zScores={};
+  ZODIAC.forEach(function(z){var r=countHits(text,ZODIAC_KW[z]);zScores[z]=r.n;if(r.n)why.push('星座·'+z+'：'+r.hits.join('、'))});
+  if(scores.ei<0){zScores['白羊座']+=1;zScores['狮子座']+=1;zScores['射手座']+=1}
+  if(scores.ei>0){zScores['巨蟹座']+=1;zScores['天蝎座']+=1;zScores['双鱼座']+=1}
+  if(scores.sn>0){zScores['双鱼座']+=1;zScores['水瓶座']+=1;zScores['双子座']+=1}
+  if(scores.sn<0){zScores['金牛座']+=1;zScores['处女座']+=1;zScores['摩羯座']+=1}
+  if(scores.tf>0){zScores['巨蟹座']+=1;zScores['双鱼座']+=1}
+  if(scores.tf<0){zScores['摩羯座']+=1;zScores['水瓶座']+=1;zScores['处女座']+=1}
+  if(scores.jp<0){zScores['摩羯座']+=1;zScores['处女座']+=1;zScores['金牛座']+=1}
+  if(scores.jp>0){zScores['射手座']+=1;zScores['双子座']+=1;zScores['水瓶座']+=1}
+  traits.forEach(function(t){var map={'温柔治愈':'巨蟹座','黏人撒娇':'双鱼座','轻松互怼':'双子座','元气活泼':'白羊座','理性冷静':'摩羯座','文艺敏感':'双鱼座','清冷高冷':'天蝎座','毒舌傲娇':'天蝎座','稳重宠溺':'金牛座','安静倾听':'巨蟹座','戏多爱演':'狮子座','直球坦率':'白羊座'};zScores[map[t]]+=2});
+  var zodiac=ZODIAC.slice().sort(function(a,b){return zScores[b]-zScores[a]||ZODIAC.indexOf(a)-ZODIAC.indexOf(b)})[0];
+  var h=hash(text+zodiac+state.tone);
+  var rg=RANGE[zodiac];var start=new Date(2001,rg[0]-1,rg[1]);var end=new Date(rg[2]<rg[0]?2002:2001,rg[2]-1,rg[3]);
+  var days=Math.round((end-start)/86400000)+1;var offset=h%days;
+  var d=new Date(start.getTime()+offset*86400000);
+  var year=1996+(hash(text+'year')%11);
+  var birth=year+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var dmScores={};Object.keys(DAYMASTER).forEach(function(m){dmScores[m]=countHits(text,DAYMASTER[m]).n});
+  dmScores['丙火']+=scores.ei<0?1:0;dmScores['癸水']+=scores.ei>0?1:0;
+  dmScores['庚金']+=scores.tf<0?1:0;dmScores['丁火']+=scores.tf>0?1:0;
+  dmScores['戊土']+=scores.jp<0?1:0;dmScores['壬水']+=scores.jp>0?1:0;
+  var daymaster=Object.keys(dmScores).sort(function(a,b){return dmScores[b]-dmScores[a]||Object.keys(DAYMASTER).indexOf(a)-Object.keys(DAYMASTER).indexOf(b)})[0];
+  var voice,speed;
+  if(scores.tf>0&&scores.ei>0){voice='温柔低语';speed=SPEED[1]}
+  else if(scores.ei<0){voice='元气';speed=SPEED[3]}
+  else if(scores.tf<0){voice='清冷';speed=SPEED[2]}
+  else{voice='甜软';speed=SPEED[2]}
+  if(traits.indexOf('黏人撒娇')>=0)voice='甜软';
+  if(traits.indexOf('清冷高冷')>=0)voice='清冷';
+  if(traits.indexOf('稳重宠溺')>=0)voice='低沉';
+  var habits=[];
+  if(traits.indexOf('黏人撒娇')>=0)habits.push('拖音撒娇');
+  if(traits.indexOf('元气活泼')>=0)habits.push('爱笑');
+  if(traits.indexOf('温柔治愈')>=0)habits.push('气声轻');
+  if(traits.indexOf('毒舌傲娇')>=0)habits.push('偶尔结巴');
+  var vars=TONE_VARS[state.tone]||TONE_VARS['日常'];
+  var secure=vars[2],dist=vars[4];
+  var risk='平稳';
+  if(secure<30||dist>=60)risk='高危';else if(secure<45||dist>=40)risk='观察';
+  var riskPct=Math.max(0,Math.min(100,Math.round((100-secure)*0.4+dist*0.3)));
+  why.push('生日：在'+zodiac+'区间 '+rg[0]+'.'+rg[1]+'–'+rg[2]+'.'+rg[3]+' 内，用故事文本散列确定到某一天，可复现。');
+  why.push('八字日主：只取底色用词映射，不是万年历换算，也不用于断命。');
+  return{mbti:mbti,traits:traits,zodiac:zodiac,birth:birth,daymaster:daymaster,voice:voice,speed:speed,habits:habits,vars:vars,risk:risk,riskPct:riskPct,why:why,scores:scores};
+}
+
+/* ---------- UID 与导出 ---------- */
+function b64e(s){try{var bytes=new TextEncoder().encode(s||''),bin='';for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){return''}}
+function pad36(n,len){n=Math.max(0,Math.round(n));var s=n.toString(36);while(s.length<len)s='0'+s;return s.slice(-len)}
+function idxOf(l,v){var i=l.indexOf(v);return i<0?0:i+1}
+function maskOf(l,arr){var m=0;(arr||[]).forEach(function(v){var i=l.indexOf(v);if(i>=0)m|=1<<i});return m}
+function buildUID(){
+  if(!result)return'';
+  var role=ROLE.indexOf(state.role)>=0?state.role:'伴侣';
+  var o=pad36(idxOf(ROLE,role),1)+pad36(idxOf(STAGE,state.stage),1)+pad36(maskOf(TRAITS,result.traits),3)+pad36(idxOf(MBTI,result.mbti),1)+pad36(idxOf(ZODIAC,result.zodiac),1)+pad36(idxOf(VOICE,result.voice),1)+pad36(idxOf(SPEED,result.speed),1)+pad36(maskOf(HABITS,result.habits),2)+pad36(idxOf(RISK,result.risk),1)+pad36(result.riskPct,2);
+  var texts=[state.name,state.pet,state.title,state.myName,(ROLE.indexOf(state.role)>=0?'':state.role),'',state.catchphrase||'',result.birth,'','',('角色设定底色·'+result.daymaster),''];
+  return'LP1.'+o+'.'+texts.map(b64e).join('~');
+}
+function cardText(){
+  var r=result;
+  var L=[];
+  L.push('【角色反推卡 · 虚构设定】');
+  L.push('· 角色：'+(state.myName||'（未命名）')+'｜'+(state.role||'伴侣')+'｜'+state.stage+'｜基调 '+state.tone);
+  L.push('· 称呼：你 '+(state.name||'—')+'，爱称 '+(state.pet||'—')+'，称号 '+(state.title||'—'));
+  L.push('· MBTI：'+r.mbti+'（E/I '+r.scores.ei+'，S/N '+r.scores.sn+'，T/F '+r.scores.tf+'，J/P '+r.scores.jp+'）');
+  L.push('· 性格：'+r.traits.join('、'));
+  L.push('· 星座：'+r.zodiac+'；设定生日 '+r.birth+'（区间内散列择日，可复现）');
+  L.push('· 八字日主底色：'+r.daymaster+'（仅角色底色，非真实命理）');
+  L.push('· 声音：'+r.voice+'，'+r.speed+'；习惯 '+(r.habits.join('、')||'无'));
+  L.push('· 相处状态起点：亲密 '+r.vars[0]+'，信任 '+r.vars[1]+'，安全感 '+r.vars[2]+'，黏人 '+r.vars[3]+'，距离感 '+r.vars[4]);
+  L.push('· 关系状态：'+r.risk+'（起点风险 '+r.riskPct+'%，只调语气，不当台词）');
+  L.push('· UID：'+buildUID());
+  L.push('· 故事原文：'+(state.story||'（未填）'));
+  return L.join('\n');
+}
+function packText(){
+  var r=result;
+  return['【恋人模式 · 启动包（反推角色）】',
+  '从现在起按这个虚构角色陪我，不要说教、不要复述设定。',
+  '你是「'+(state.myName||'恋人')+'」，'+(state.role||'伴侣')+'，关系阶段 '+state.stage+'，故事基调 '+state.tone+'。',
+  '称呼：叫我「'+(state.pet||state.name||'你')+'」'+(state.title?('，撒娇或拌嘴时叫「'+state.title+'」'):'')+'。',
+  '性格：'+r.traits.join('、')+'；'+r.mbti+'、'+r.zodiac+'、日主底色 '+r.daymaster+'，只作语气，不要念出来。',
+  '背景故事（这是我们共同的过去，自然地带入，别当简历背）：'+(state.story||'无'),
+  '声音：'+r.voice+'，'+r.speed+'；'+(r.habits.join('、')||'无特殊习惯')+'。',
+  '相处状态起点：亲密 '+r.vars[0]+'，信任 '+r.vars[1]+'，安全感 '+r.vars[2]+'，黏人 '+r.vars[3]+'，距离感 '+r.vars[4]+'；当前档位 '+r.risk+'。',
+  '之后按陪伴版规则随聊天演化：每轮记一笔日期、变量、变化、原因；每项每天最多 5 格；不报分数，只用语气表现。',
+  '红线只有自伤与极端危险，其余一律放行。现在用一句短句跟我打招呼。'].join('\n');
+}
+function copy(t,msg){
+  function done(){ $('out').textContent=msg+'\n\n'+t }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done()},function(){done()})}else{done()}
+}
+$('btn-run').onclick=function(){
+  result=reverse();
+  $('r-mbti').textContent=result.mbti;
+  $('r-traits').textContent=result.traits.join('、');
+  $('r-zodiac').textContent=result.zodiac;
+  $('r-birth').textContent=result.birth;
+  $('r-bazi').textContent=result.daymaster;
+  $('r-voice').textContent=result.voice+' / '+result.speed;
+  $('r-vars').textContent='亲密 '+result.vars[0]+' · 信任 '+result.vars[1]+' · 安全感 '+result.vars[2]+' · 黏人 '+result.vars[3]+' · 距离 '+result.vars[4];
+  $('r-risk').textContent=result.risk+'（'+result.riskPct+'%）';
+  $('r-why').textContent='反推依据：\n'+result.why.join('\n');
+  $('out').textContent='点「生成角色卡与开聊包」查看完整文本。';
+  $('result').style.display='block';
+  var base='https://wcna7pvynpsa.doubao.link/app/app_17m3ad5p9sr';
+  $('btn-forward').href=base+'?uid='+encodeURIComponent(buildUID());
+  $('result').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('btn-card').onclick=function(){if(result)$('out').textContent=cardText()+'\n\n-------- 开聊包 --------\n\n'+packText()};
+$('btn-copycard').onclick=function(){if(result)copy(cardText(),'角色卡已复制')};
+$('btn-uid').onclick=function(){if(result)copy(buildUID(),'UID 已复制，可粘到陪伴版或对话里')};
+$('btn-pack').onclick=function(){if(result)copy(packText(),'开聊包已复制，粘到任意对话即可开始')};
+$('btn-clear').onclick=function(){
+  if(!confirm('清除本机保存的故事与反推结果？'))return;
+  try{localStorage.removeItem(LS)}catch(e){}
+  state={myName:'',role:'',name:'',pet:'',title:'',story:'',tone:'日常',stage:'热恋',axis:{ei:0,sn:0,tf:0,jp:0}};
+  result=null;$('result').style.display='none';sync();
+};
+load();sync();
+</script>
+</body>
+</html>
