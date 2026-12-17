@@ -6,6 +6,7 @@ d78e7e0696edb387384c6fa73126be9f2d81d9db949e7e9d29b2ba6633390397  ./DISCLAIMER.m
 243c54b492eb05270fdffadffc5532c4f964a9754a81ef2c2cb63ea20793679b  ./README.md
 5b9284877b47f5b138865bc30d318c408140f04d7fb0cfdad27015579d2435ac  ./dist/恋人设定台.加密版.html
 1d8d99a35eb95e21e57fa144dbfa621913f0afccfaedb47da70e5962e79fc4a3  ./dist/恋人设定台.加密版.sha256
+93e4fd281fe3dcdd83a54bc7042c214d52ca1f30be1015c3aadf07dc23ff199a  ./docs/恋人陪伴系统项目书.pdf
 43d5a315bd0b5b2f5eb1325acfafa30ccfbc6afe84b1ce5c559e6f5b3b21afca  ./lover-companion/SKILL.md
 1de7e8e3ad31894fa7ba61f2e8f7fa5788e6c68285e2d91fcd361daf3343608c  ./lover-companion/agents/doubao.yaml
 6e15e442ebb5dd8e1e1242739ba7bf5cd533e2f5a9be3f00aeb52f4fec4355cb  ./lover-companion/agents/openai.yaml
